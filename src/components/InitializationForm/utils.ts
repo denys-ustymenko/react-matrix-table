@@ -1,5 +1,6 @@
-import type { FormValues } from '@/components/InitializationForm/types.ts';
 import type { RegisterOptions } from 'react-hook-form';
+
+import type { FormValues } from '@/components/InitializationForm/types.ts';
 
 const MIN_CELLS_TOTAL = 2;
 const MAX_DIMENSION = 100;

@@ -5,6 +5,10 @@ import {
 	getNearestCellsOptions,
 	getNearestCellsPlaceholder,
 } from '@/components/InitializationForm/utils.ts';
+import {
+	type TableParams,
+	useSetTableParams,
+} from '@/context/TableParamsContext.tsx';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
 import { type FieldPath, type SubmitHandler, useForm } from 'react-hook-form';
@@ -20,6 +24,8 @@ const DEFAULT_VALUES: FormValues = {
 const InitializationForm = () => {
 	// for babel-plugin-react-compiler + RHF
 	'use no memo';
+
+	const setTableParams = useSetTableParams();
 
 	const {
 		register,
@@ -68,7 +74,16 @@ const InitializationForm = () => {
 	};
 
 	const onSubmit: SubmitHandler<FormValues> = (data) => {
-		console.log(data);
+		const { rows, columns, nearest_cells } = data;
+		if (rows == null || columns == null || nearest_cells == null) return;
+
+		const params: TableParams = {
+			rows,
+			columns,
+			nearest_cells,
+		};
+
+		setTableParams(params);
 		handleReset();
 	};
 
