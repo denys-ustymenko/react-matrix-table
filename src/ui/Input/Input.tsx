@@ -1,16 +1,18 @@
+import { type ComponentProps, useId } from 'react';
+
 import { cn } from '@/utils/cn.ts';
-import { type InputHTMLAttributes, useId } from 'react';
+
 import styles from './Input.module.css';
 
-type Props = InputHTMLAttributes<HTMLInputElement> & {
+type Props = ComponentProps<'input'> & {
 	label?: string;
-	error?: string;
+	errorMessage?: string;
 };
 
 const Input = ({
 	id,
 	label,
-	error,
+	errorMessage,
 	required,
 	className = '',
 	...props
@@ -28,17 +30,15 @@ const Input = ({
 			)}
 
 			<input
-				{...props}
 				id={inputId}
-				required={required}
-				aria-invalid={!!error}
-				aria-describedby={error ? `${inputId}-error` : undefined}
+				aria-describedby={errorMessage ? `${inputId}-error` : undefined}
 				className={cn(styles.input, className)}
+				{...props}
 			/>
 
-			{error && (
+			{errorMessage && (
 				<span id={`${inputId}-error`} className={styles.error} role='alert'>
-					{error}
+					{errorMessage}
 				</span>
 			)}
 		</div>
