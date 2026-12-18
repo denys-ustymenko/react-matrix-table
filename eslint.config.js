@@ -34,6 +34,11 @@ export default defineConfig([
 			'import/first': 'error',
 			'import/newline-after-import': 'error',
 			'import/no-duplicates': 'error',
+
+			'@typescript-eslint/no-misused-promises': [
+				'error',
+				{ checksVoidReturn: { attributes: false } },
+			],
 		},
 	},
 ]);
