@@ -1,12 +1,13 @@
-import { type FieldPath, type SubmitHandler, useForm } from 'react-hook-form';
-
 import type { FormValues } from '@/components/InitializationForm/types.ts';
 import {
 	getDimensionOptions,
+	getMaxNearestCells,
 	getNearestCellsOptions,
+	getNearestCellsPlaceholder,
 } from '@/components/InitializationForm/utils.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
+import { type FieldPath, type SubmitHandler, useForm } from 'react-hook-form';
 
 import styles from './InitializationForm.module.css';
 
@@ -34,7 +35,13 @@ const InitializationForm = () => {
 	});
 
 	const [rows, columns] = watch(['rows', 'columns']);
-	const isDisabled = !rows || !columns || !!errors.rows || !!errors.columns;
+	const isNearestCellsDisabled =
+		!rows || !columns || !!errors.rows || !!errors.columns;
+	const maxNearestCells = getMaxNearestCells(rows, columns);
+	const nearestCellsPlaceholder = getNearestCellsPlaceholder(
+		maxNearestCells,
+		isNearestCellsDisabled
+	);
 
 	const revalidate =
 		(...names: (keyof FormValues)[]) =>
@@ -89,9 +96,9 @@ const InitializationForm = () => {
 			/>
 			<Input
 				type='number'
-				disabled={isDisabled}
+				disabled={isNearestCellsDisabled}
 				label='Nearest Cells (X)'
-				placeholder='≥ 0, integer'
+				placeholder={nearestCellsPlaceholder}
 				{...getErrorProps('nearest_cells')}
 				{...register('nearest_cells', getNearestCellsOptions())}
 			/>
