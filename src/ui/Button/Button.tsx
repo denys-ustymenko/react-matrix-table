@@ -1,5 +1,7 @@
-import { cn } from '@/utils/cn.ts';
 import type { ButtonHTMLAttributes } from 'react';
+
+import { cn } from '@/utils/cn.ts';
+
 import styles from './Button.module.css';
 
 type ButtonVariant = 'default' | 'outline' | 'destructive';
