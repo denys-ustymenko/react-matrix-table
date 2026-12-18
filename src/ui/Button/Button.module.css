@@ -1,0 +1,68 @@
+/* Base */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border-radius: var(--border-radius);
+  border: 1px solid transparent;
+
+  padding: 0.6rem 1.2rem;
+
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: background-color var(--transition),
+  border-color var(--transition),
+  color var(--transition);
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+/* Default */
+.default {
+  background-color: var(--primary-color);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+  }
+}
+
+/* Outline */
+.outline {
+  background-color: transparent;
+  color: var(--text-color);
+  border-color: var(--border-color);
+
+  &:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
+}
+
+/* Destructive */
+.destructive {
+  background-color: var(--danger-color);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+  }
+}
+
+.action-icon {
+  padding: 1rem;
+  aspect-ratio: 1;
+}
