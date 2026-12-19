@@ -13,7 +13,12 @@ import {
 import type { TableParams } from '@/context/TableParamsContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
-import { type FieldPath, type SubmitHandler, useForm } from 'react-hook-form';
+import {
+	type FieldPath,
+	type SubmitHandler,
+	useForm,
+	useWatch,
+} from 'react-hook-form';
 
 import styles from './InitializationForm.module.css';
 
@@ -37,7 +42,7 @@ const InitializationForm = () => {
 		handleSubmit,
 		formState: { isValid, isDirty, isSubmitting, errors },
 		reset,
-		watch,
+		control,
 		getValues,
 		trigger,
 	} = useForm<FormValues>({
@@ -45,7 +50,11 @@ const InitializationForm = () => {
 		defaultValues: DEFAULT_VALUES,
 	});
 
-	const [rows, columns] = watch(['rows', 'columns']);
+	const [rows, columns] = useWatch({
+		control,
+		name: ['rows', 'columns'],
+	});
+
 	const isNearestCellsDisabled =
 		!rows || !columns || !!errors.rows || !!errors.columns;
 	const maxNearestCells = getMaxNearestCells(rows, columns);
