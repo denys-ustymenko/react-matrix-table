@@ -22,7 +22,7 @@ const Table = () => {
 					<TableBody />
 				</table>
 			</div>
-			<TableActions rows={tableParams.rows} />
+			<TableActions />
 		</div>
 	);
 };

@@ -74,6 +74,21 @@
 }
 
 .action-icon {
-	padding: 1rem;
+	padding: 0.5rem;
 	aspect-ratio: 1;
+	line-height: 0;
+}
+
+.destructive.action-icon {
+	background-color: transparent;
+
+	&:hover:not(:disabled) {
+		background-color: rgba(255, 107, 107, 0.14);
+		color: #ff8585;
+	}
+
+	&:active:not(:disabled) {
+		background-color: rgba(255, 107, 107, 0.22);
+		color: #ff9999;
+	}
 }
