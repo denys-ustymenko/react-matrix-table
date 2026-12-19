@@ -1,4 +1,3 @@
-import PercentileRow from '@/components/Table/components/TableBody/components/PercentileRow.tsx';
 import TableRow from '@/components/Table/components/TableBody/components/TableRow.tsx';
 import { useMatrix } from '@/context/MatrixContext/hooks.ts';
 
@@ -12,8 +11,6 @@ const TableBody = () => {
 			{matrix.map((row, i) => (
 				<TableRow key={row[0].id} row={row} index={i} />
 			))}
-
-			<PercentileRow />
 		</tbody>
 	);
 };

@@ -1,6 +1,7 @@
 import './Table.css';
 
 import TableActions from '@/components/Table/components/TableActions/TableActions.tsx';
+import PercentileRow from '@/components/Table/components/TableBody/components/PercentileRow.tsx';
 import TableBody from '@/components/Table/components/TableBody/TableBody.tsx';
 import TableHead from '@/components/Table/components/TableHead.tsx';
 import { useMatrix } from '@/context/MatrixContext/hooks.ts';
@@ -20,6 +21,9 @@ const Table = () => {
 				<table className='data-table'>
 					<TableHead columns={tableParams.columns} />
 					<TableBody />
+					<tfoot>
+						<PercentileRow />
+					</tfoot>
 				</table>
 			</div>
 			<TableActions />
