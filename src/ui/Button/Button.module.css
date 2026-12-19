@@ -31,7 +31,6 @@
 	}
 }
 
-/* Default */
 .default {
 	background-color: var(--primary-color);
 	color: #fff;
@@ -39,9 +38,12 @@
 	&:hover:not(:disabled) {
 		background-color: var(--primary-hover);
 	}
+
+	&:active:not(:disabled) {
+		background-color: #454dcc;
+	}
 }
 
-/* Outline */
 .outline {
 	background-color: transparent;
 	color: var(--text-color);
@@ -51,15 +53,23 @@
 		background-color: var(--surface-hover);
 		border-color: var(--border-hover);
 	}
+
+	&:active:not(:disabled) {
+		background-color: var(--background-color);
+		border-color: var(--primary-color);
+	}
 }
 
-/* Destructive */
 .destructive {
 	background-color: var(--danger-color);
 	color: #fff;
 
 	&:hover:not(:disabled) {
 		background-color: var(--danger-hover);
+	}
+
+	&:active:not(:disabled) {
+		background-color: #bd4242;
 	}
 }
 
