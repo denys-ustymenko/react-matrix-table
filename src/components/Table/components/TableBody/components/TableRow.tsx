@@ -41,9 +41,9 @@ const TableRow = ({ row, index }: Props) => {
 						isActionIcon
 						onClick={handleDeleteRow}
 						variant='destructive'
-						aria-label='Delete row'
-						title='Delete row'>
-						<img src={trashIcon} alt='' aria-hidden='true' />
+						aria-label={`Delete row ${index + 1}`}
+						title={`Delete row ${index + 1}`}>
+						<img src={trashIcon} alt='Trash basket' aria-hidden='true' />
 					</Button>
 				</div>
 			</th>
