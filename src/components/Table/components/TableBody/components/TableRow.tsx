@@ -1,35 +1,26 @@
 import trashIcon from '@/assets/trash.svg';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import type { Cell } from '@/context/MatrixContext/types.ts';
-import {
-	useSetTableParams,
-	useTableParams,
-} from '@/context/TableParamsContext/hooks.ts';
+import type { MatrixRow } from '@/context/MatrixContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 
 interface Props {
-	row: Cell[];
+	row: MatrixRow;
 	index: number;
 }
 
 const TableRow = ({ row, index }: Props) => {
-	const tableParams = useTableParams();
-	const setTableParams = useSetTableParams();
 	const { setMatrix } = useMatrixDispatch();
 
-	const rowSum = row.reduce((sum, cell) => sum + cell.amount, 0);
+	const rowSum = row.cells.reduce((sum, cell) => sum + cell.amount, 0);
 
 	const handleDeleteRow = () => {
 		if (!confirm(`Are you sure you want to delete row #${index + 1}?`)) return;
 
-		if (tableParams?.rows === 1) {
-			setTableParams(null);
-			setMatrix(null);
-			return;
-		}
-
-		setMatrix((m) => m?.filter((_, i) => i !== index) ?? null);
-		setTableParams((tp) => tp && { ...tp, rows: tp.rows - 1 });
+		setMatrix((m) => {
+			if (!m) return null;
+			const next = m.filter((_, i) => i !== index);
+			return next.length === 0 ? null : next;
+		});
 	};
 
 	return (
@@ -48,7 +39,7 @@ const TableRow = ({ row, index }: Props) => {
 				</div>
 			</th>
 
-			{row.map((cell) => (
+			{row.cells.map((cell) => (
 				<td key={cell.id} className='matrix-cell'>
 					{cell.amount}
 				</td>

@@ -9,7 +9,7 @@ const TableBody = () => {
 	return (
 		<tbody>
 			{matrix.map((row, i) => (
-				<TableRow key={row[0].id} row={row} index={i} />
+				<TableRow key={row.id} row={row} index={i} />
 			))}
 		</tbody>
 	);

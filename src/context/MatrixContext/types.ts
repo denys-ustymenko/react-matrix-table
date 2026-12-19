@@ -4,7 +4,11 @@ export interface Cell {
 	id: string;
 	amount: number;
 }
-export type Matrix = Cell[][];
+export interface MatrixRow {
+	id: string;
+	cells: Cell[];
+}
+export type Matrix = MatrixRow[];
 
 export interface MatrixDispatch {
 	setMatrix: Dispatch<SetStateAction<Matrix | null>>;

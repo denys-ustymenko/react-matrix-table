@@ -1,3 +1,10 @@
+import {
+	type FieldPath,
+	type SubmitHandler,
+	useForm,
+	useWatch,
+} from 'react-hook-form';
+
 import type { FormValues } from '@/components/InitializationForm/types.ts';
 import {
 	getDimensionOptions,
@@ -5,20 +12,11 @@ import {
 	getNearestCellsOptions,
 	getNearestCellsPlaceholder,
 } from '@/components/InitializationForm/utils.ts';
-import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import {
-	useSetTableParams,
-	useTableParams,
-} from '@/context/TableParamsContext/hooks.ts';
+import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
+import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
 import type { TableParams } from '@/context/TableParamsContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
-import {
-	type FieldPath,
-	type SubmitHandler,
-	useForm,
-	useWatch,
-} from 'react-hook-form';
 
 import styles from './InitializationForm.module.css';
 
@@ -32,8 +30,6 @@ const InitializationForm = () => {
 	// for babel-plugin-react-compiler + RHF
 	'use no memo';
 
-	const matrix = useMatrix();
-	const tableParams = useTableParams();
 	const setTableParams = useSetTableParams();
 	const { generateMatrix } = useMatrixDispatch();
 
@@ -101,8 +97,6 @@ const InitializationForm = () => {
 		generateMatrix(rows, columns);
 		handleReset();
 	};
-
-	if (matrix && tableParams) return null;
 
 	return (
 		<form noValidate onSubmit={handleSubmit(onSubmit)} className={styles.form}>

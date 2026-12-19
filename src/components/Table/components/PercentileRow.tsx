@@ -11,8 +11,8 @@ const PercentileRow = () => {
 
 		const arr: number[] = [];
 
-		for (let c = 0; c < matrix[0].length; c++) {
-			const colVals = matrix.map((row) => row[c].amount);
+		for (let c = 0; c < matrix[0].cells.length; c++) {
+			const colVals = matrix.map((row) => row.cells[c].amount);
 			arr.push(calcPercentile(colVals));
 		}
 

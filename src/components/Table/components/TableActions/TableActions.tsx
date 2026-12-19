@@ -1,29 +1,32 @@
 import { DEFAULT_CONFIG } from '@/constants.ts';
-import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import {
-	useSetTableParams,
-	useTableParams,
-} from '@/context/TableParamsContext/hooks.ts';
+import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
+import type { MatrixRow } from '@/context/MatrixContext/types.ts';
+import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
 import Button from '@/ui/Button/Button.tsx';
 import { getRandomThreeDigitNumber } from '@/utils/getRandomThreeDigitNumber.ts';
 
 import styles from './TableActions.module.css';
 
 const TableActions = () => {
-	const tableParams = useTableParams();
 	const setTableParams = useSetTableParams();
+	const matrix = useMatrix();
 	const { setMatrix } = useMatrixDispatch();
 
 	const handleAddRow = () => {
-		if (!tableParams || tableParams.rows >= DEFAULT_CONFIG.maxDimension) return;
+		if (!matrix) return;
+		if (matrix.length >= DEFAULT_CONFIG.maxDimension) return;
 
-		const newRow = Array.from({ length: tableParams.columns }, () => ({
+		const columnsCount = matrix?.[0].cells.length ?? 0;
+
+		const newRow: MatrixRow = {
 			id: crypto.randomUUID(),
-			amount: getRandomThreeDigitNumber(),
-		}));
+			cells: Array.from({ length: columnsCount }, () => ({
+				id: crypto.randomUUID(),
+				amount: getRandomThreeDigitNumber(),
+			})),
+		};
 
 		setMatrix((m) => m && [...m, newRow]);
-		setTableParams((tp) => tp && { ...tp, rows: tp.rows + 1 });
 	};
 
 	const handleDeleteTable = () => {
@@ -37,7 +40,7 @@ const TableActions = () => {
 			<Button
 				variant='outline'
 				disabled={Boolean(
-					tableParams && tableParams.rows >= DEFAULT_CONFIG.maxDimension
+					matrix && matrix.length >= DEFAULT_CONFIG.maxDimension
 				)}
 				onClick={handleAddRow}>
 				Add row to table
