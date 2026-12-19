@@ -19,7 +19,7 @@ const PercentileRow = () => {
 		}
 
 		return arr;
-	}, []);
+	}, [matrix]);
 
 	return (
 		<tr className='percentile-row'>

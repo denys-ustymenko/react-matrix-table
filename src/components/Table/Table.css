@@ -1,116 +1,126 @@
 :root {
-	--table-cell-padding: 0.75rem 1rem;
+  --table-cell-padding: 0.75rem 1rem;
 
-	--table-cell-accent-bg: #303238;
+  --table-cell-accent-bg: #303238;
 
-	--table-highlight-color: #a5aaff;
-	--table-highlight-bg: rgba(100, 108, 255, 0.18);
-	--table-highlight-bg-hover: rgba(100, 108, 255, 0.28);
+  --table-highlight-color: #a5aaff;
+  --table-highlight-bg: rgba(100, 108, 255, 0.18);
+  --table-highlight-bg-hover: rgba(100, 108, 255, 0.28);
 
-	--table-sum-bg: rgba(255, 255, 255, 0.03);
-	--table-sum-bg-hover: rgba(100, 108, 255, 0.12);
+  --table-sum-bg: rgba(255, 255, 255, 0.03);
+  --table-sum-bg-hover: rgba(100, 108, 255, 0.12);
 
-	--table-transition: 0.15s ease;
+  --table-transition: 0.15s ease;
 
-	@media (max-width: 600px) {
-		--table-cell-padding: 0.625rem 0.75rem;
-	}
+  @media (max-width: 600px) {
+    --table-cell-padding: 0.625rem 0.75rem;
+  }
 }
 
 .data-table {
-	width: 100%;
-	border-collapse: separate;
-	border-spacing: 0;
-	color: var(--text-color);
-	font-size: 0.9rem;
-	white-space: nowrap;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .data-table thead th {
-	padding: var(--table-cell-padding);
-	background-color: var(--table-cell-accent-bg);
-	color: var(--text-muted);
-	font-weight: 600;
-	text-align: center;
+  padding: var(--table-cell-padding);
+  background-color: var(--table-cell-accent-bg);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: center;
 }
 
 .data-table thead th:not(:first-of-type) {
-	border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .data-table td {
-	padding: var(--table-cell-padding);
-	text-align: center;
-	border-bottom: 1px solid var(--border-color);
-	border-right: 1px solid var(--border-color);
+  padding: var(--table-cell-padding);
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
 
-	transition:
-		background-color var(--table-transition),
-		color var(--table-transition);
+  transition: background-color var(--table-transition),
+  color var(--table-transition);
 }
 
 .data-table th:last-child,
 .data-table td:last-child {
-	border-right: none;
+  border-right: none;
 }
 
 /* Interactive cells */
 .data-table .matrix-cell {
-	cursor: pointer;
-	font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
 }
 
 .data-table .matrix-cell:hover {
-	background-color: var(--surface-hover);
+  background-color: var(--surface-hover);
 }
 
 .data-table .matrix-cell:active {
-	/*background-color: var(--table-highlight-bg-hover);*/
-	color: var(--table-highlight-color);
+  /*background-color: var(--table-highlight-bg-hover);*/
+  color: var(--table-highlight-color);
 }
 
 /* Nearest values */
 .data-table .is-highlighted {
-	background-color: var(--table-highlight-bg);
-	color: var(--table-highlight-color);
+  background-color: var(--table-highlight-bg);
+  color: var(--table-highlight-color);
 }
 
 .data-table .is-highlighted:hover {
-	background-color: var(--table-highlight-bg-hover);
+  background-color: var(--table-highlight-bg-hover);
 }
 
 /* First column */
 .data-table .row-label {
-	position: sticky;
-	left: 0;
+  position: sticky;
+  left: 0;
 
-	padding: var(--table-cell-padding);
-	border-right: 1px solid var(--border-color);
-	color: var(--text-muted);
-	font-weight: 600;
-	background-color: var(--table-cell-accent-bg);
+  padding-inline: 1rem;
+  border-right: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-weight: 600;
+  background-color: var(--table-cell-accent-bg);
+
+  @media (max-width: 600px) {
+    padding-inline: 0.75rem;
+  }
+}
+
+.row-label-wrapper {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Row sums */
 .data-table .row-sum {
-	background-color: var(--table-sum-bg);
-	color: var(--text-muted);
-	font-weight: 600;
-	cursor: pointer;
+  background-color: var(--table-sum-bg);
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .data-table .row-sum:hover,
 .data-table .row-sum.is-active {
-	background-color: var(--table-sum-bg-hover);
-	color: var(--text-color);
+  background-color: var(--table-sum-bg-hover);
+  color: var(--text-color);
 }
 
 /* Percentile row */
 .data-table .percentile-row td {
-	background-color: var(--table-cell-accent-bg);
-	color: var(--text-muted);
-	font-weight: 600;
-	border-bottom: none;
+  background-color: var(--table-cell-accent-bg);
+  color: var(--text-muted);
+  font-weight: 600;
+  border-bottom: none;
 }
 
 /* Heatmap */

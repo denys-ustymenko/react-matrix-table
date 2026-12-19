@@ -1,12 +1,29 @@
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
+import {
+	useSetTableParams,
+	useTableParams,
+} from '@/context/TableParamsContext/hooks.ts';
 import Button from '@/ui/Button/Button.tsx';
+import { getRandomThreeDigitNumber } from '@/utils/getRandomThreeDigitNumber.ts';
 
 import styles from './TableActions.module.css';
 
-const TableActions = ({ rows }: { rows: number }) => {
+const TableActions = () => {
+	const tableParams = useTableParams();
 	const setTableParams = useSetTableParams();
 	const { setMatrix } = useMatrixDispatch();
+
+	const handleAddRow = () => {
+		if (!tableParams || tableParams.rows >= 100) return;
+
+		const newRow = Array.from({ length: tableParams.columns }, () => ({
+			id: crypto.randomUUID(),
+			amount: getRandomThreeDigitNumber(),
+		}));
+
+		setMatrix((m) => m && [...m, newRow]);
+		setTableParams((tp) => tp && { ...tp, rows: tp.rows + 1 });
+	};
 
 	const handleDeleteTable = () => {
 		if (!confirm('Are you sure you want to delete this table?')) return;
@@ -16,7 +33,10 @@ const TableActions = ({ rows }: { rows: number }) => {
 
 	return (
 		<div className={styles.actions}>
-			<Button variant='outline' disabled={rows >= 100}>
+			<Button
+				variant='outline'
+				disabled={Boolean(tableParams && tableParams.rows >= 100)}
+				onClick={handleAddRow}>
 				Add row to table
 			</Button>
 			<Button variant='destructive' onClick={handleDeleteTable}>
