@@ -1,5 +1,3 @@
-import { type FieldPath, type SubmitHandler, useForm } from 'react-hook-form';
-
 import type { FormValues } from '@/components/InitializationForm/types.ts';
 import {
 	getDimensionOptions,
@@ -15,6 +13,7 @@ import {
 import type { TableParams } from '@/context/TableParamsContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
+import { type FieldPath, type SubmitHandler, useForm } from 'react-hook-form';
 
 import styles from './InitializationForm.module.css';
 
@@ -97,7 +96,7 @@ const InitializationForm = () => {
 	if (matrix && tableParams) return null;
 
 	return (
-		<form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+		<form noValidate onSubmit={handleSubmit(onSubmit)} className={styles.form}>
 			<Input
 				required
 				type='number'
@@ -117,7 +116,7 @@ const InitializationForm = () => {
 				{...getErrorProps('columns')}
 				{...register(
 					'columns',
-					getDimensionOptions('Rows', revalidate('rows', 'nearest_cells'))
+					getDimensionOptions('Columns', revalidate('rows', 'nearest_cells'))
 				)}
 			/>
 			<Input
