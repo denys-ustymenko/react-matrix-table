@@ -1,3 +1,4 @@
+import { DEFAULT_CONFIG } from '@/constants.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import {
 	useSetTableParams,
@@ -14,7 +15,7 @@ const TableActions = () => {
 	const { setMatrix } = useMatrixDispatch();
 
 	const handleAddRow = () => {
-		if (!tableParams || tableParams.rows >= 100) return;
+		if (!tableParams || tableParams.rows >= DEFAULT_CONFIG.maxDimension) return;
 
 		const newRow = Array.from({ length: tableParams.columns }, () => ({
 			id: crypto.randomUUID(),
@@ -35,7 +36,9 @@ const TableActions = () => {
 		<div className={styles.actions}>
 			<Button
 				variant='outline'
-				disabled={Boolean(tableParams && tableParams.rows >= 100)}
+				disabled={Boolean(
+					tableParams && tableParams.rows >= DEFAULT_CONFIG.maxDimension
+				)}
 				onClick={handleAddRow}>
 				Add row to table
 			</Button>
