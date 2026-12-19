@@ -7,8 +7,11 @@ import {
 	getNearestCellsOptions,
 	getNearestCellsPlaceholder,
 } from '@/components/InitializationForm/utils.ts';
-import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
+import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
+import {
+	useSetTableParams,
+	useTableParams,
+} from '@/context/TableParamsContext/hooks.ts';
 import type { TableParams } from '@/context/TableParamsContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
@@ -25,6 +28,8 @@ const InitializationForm = () => {
 	// for babel-plugin-react-compiler + RHF
 	'use no memo';
 
+	const matrix = useMatrix();
+	const tableParams = useTableParams();
 	const setTableParams = useSetTableParams();
 	const { generateMatrix } = useMatrixDispatch();
 
@@ -89,9 +94,12 @@ const InitializationForm = () => {
 		handleReset();
 	};
 
+	if (matrix && tableParams) return null;
+
 	return (
 		<form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
 			<Input
+				required
 				type='number'
 				label='Rows (M)'
 				placeholder='1–100, integer'
@@ -102,6 +110,7 @@ const InitializationForm = () => {
 				)}
 			/>
 			<Input
+				required
 				type='number'
 				label='Columns (N)'
 				placeholder='1–100, integer'
@@ -112,6 +121,7 @@ const InitializationForm = () => {
 				)}
 			/>
 			<Input
+				required
 				type='number'
 				disabled={isNearestCellsDisabled}
 				label='Nearest Cells (X)'
