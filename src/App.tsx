@@ -6,8 +6,8 @@ import Card from '@/ui/Card/Card.tsx';
 
 function App() {
 	return (
-		<TableParamsContextProvider>
-			<MatrixContextProvider>
+		<MatrixContextProvider>
+			<TableParamsContextProvider>
 				<div className='app'>
 					<Card>
 						<p>
@@ -26,8 +26,8 @@ function App() {
 						<Table />
 					</Card>
 				</div>
-			</MatrixContextProvider>
-		</TableParamsContextProvider>
+			</TableParamsContextProvider>
+		</MatrixContextProvider>
 	);
 }
 

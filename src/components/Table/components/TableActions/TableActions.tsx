@@ -3,7 +3,7 @@ import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import type { MatrixRow } from '@/context/MatrixContext/types.ts';
 import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
 import Button from '@/ui/Button/Button.tsx';
-import { getRandomThreeDigitNumber } from '@/utils/getRandomThreeDigitNumber.ts';
+import { generateMatrixRow } from '@/utils/generateMatrixRow.ts';
 
 import styles from './TableActions.module.css';
 
@@ -17,14 +17,7 @@ const TableActions = () => {
 		if (matrix.length >= DEFAULT_CONFIG.maxDimension) return;
 
 		const columnsCount = matrix?.[0].cells.length ?? 0;
-
-		const newRow: MatrixRow = {
-			id: crypto.randomUUID(),
-			cells: Array.from({ length: columnsCount }, () => ({
-				id: crypto.randomUUID(),
-				amount: getRandomThreeDigitNumber(),
-			})),
-		};
+		const newRow: MatrixRow = generateMatrixRow(columnsCount);
 
 		setMatrix((m) => m && [...m, newRow]);
 	};

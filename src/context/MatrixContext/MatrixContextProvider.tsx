@@ -5,7 +5,7 @@ import {
 	MatrixStateContext,
 } from '@/context/MatrixContext/context.ts';
 import type { Matrix, MatrixRow } from '@/context/MatrixContext/types.ts';
-import { getRandomThreeDigitNumber } from '@/utils/getRandomThreeDigitNumber.ts';
+import { generateMatrixRow } from '@/utils/generateMatrixRow.ts';
 
 export const MatrixContextProvider = ({
 	children,
@@ -18,15 +18,7 @@ export const MatrixContextProvider = ({
 		const newMatrix: Matrix = [];
 
 		for (let r = 0; r < rows; r++) {
-			const row: MatrixRow = { id: crypto.randomUUID(), cells: [] };
-
-			for (let c = 0; c < columns; c++) {
-				row.cells.push({
-					id: crypto.randomUUID(),
-					amount: getRandomThreeDigitNumber(),
-				});
-			}
-
+			const row: MatrixRow = generateMatrixRow(columns);
 			newMatrix.push(row);
 		}
 

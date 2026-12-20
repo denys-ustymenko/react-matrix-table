@@ -7,6 +7,7 @@ export interface Cell {
 export interface MatrixRow {
 	id: string;
 	cells: Cell[];
+	maxRowValue: number;
 }
 export type Matrix = MatrixRow[];
 

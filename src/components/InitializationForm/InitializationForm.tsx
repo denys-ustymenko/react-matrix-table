@@ -1,10 +1,3 @@
-import {
-	type FieldPath,
-	type SubmitHandler,
-	useForm,
-	useWatch,
-} from 'react-hook-form';
-
 import type { FormValues } from '@/components/InitializationForm/types.ts';
 import {
 	getDimensionOptions,
@@ -14,9 +7,14 @@ import {
 } from '@/components/InitializationForm/utils.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
-import type { TableParams } from '@/context/TableParamsContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
+import {
+	type FieldPath,
+	type SubmitHandler,
+	useForm,
+	useWatch,
+} from 'react-hook-form';
 
 import styles from './InitializationForm.module.css';
 
@@ -87,13 +85,7 @@ const InitializationForm = () => {
 		const { rows, columns, nearest_cells } = data;
 		if (rows == null || columns == null || nearest_cells == null) return;
 
-		const params: TableParams = {
-			rows,
-			columns,
-			nearest_cells,
-		};
-
-		setTableParams(params);
+		setTableParams({ nearest_cells });
 		generateMatrix(rows, columns);
 		handleReset();
 	};
