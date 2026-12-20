@@ -56,7 +56,6 @@
 
 /* Interactive cells */
 .data-table .matrix-cell {
-	cursor: pointer;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -107,7 +106,6 @@
 	background-color: var(--table-sum-bg);
 	color: var(--text-muted);
 	font-weight: 600;
-	cursor: pointer;
 }
 
 .data-table .row-sum:hover,

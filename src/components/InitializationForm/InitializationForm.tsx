@@ -1,3 +1,10 @@
+import {
+	type FieldPath,
+	type SubmitHandler,
+	useForm,
+	useWatch,
+} from 'react-hook-form';
+
 import type { FormValues } from '@/components/InitializationForm/types.ts';
 import {
 	getDimensionOptions,
@@ -9,12 +16,6 @@ import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
-import {
-	type FieldPath,
-	type SubmitHandler,
-	useForm,
-	useWatch,
-} from 'react-hook-form';
 
 import styles from './InitializationForm.module.css';
 
