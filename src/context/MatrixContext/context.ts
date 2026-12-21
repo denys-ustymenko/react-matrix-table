@@ -1,6 +1,7 @@
 import { createContext } from 'react';
 
-import type { Matrix, MatrixDispatch } from '@/context/MatrixContext/types.ts';
+import type { MatrixDispatch } from '@/context/MatrixContext/types.ts';
+import type { Matrix } from '@/types.ts';
 
 export const MatrixStateContext = createContext<Matrix | null | undefined>(
 	null

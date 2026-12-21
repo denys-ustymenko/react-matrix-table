@@ -1,10 +1,11 @@
 import { type ReactNode, useState } from 'react';
 
+import { DEFAULT_CONFIG } from '@/constants.ts';
 import {
 	MatrixDispatchContext,
 	MatrixStateContext,
 } from '@/context/MatrixContext/context.ts';
-import type { Matrix, MatrixRow } from '@/context/MatrixContext/types.ts';
+import type { Cell, Matrix, MatrixRow, UpdateCellValueType } from '@/types.ts';
 import { generateMatrixRow } from '@/utils/generateMatrixRow.ts';
 
 export const MatrixContextProvider = ({
@@ -27,9 +28,48 @@ export const MatrixContextProvider = ({
 		return newMatrix;
 	};
 
+	const updateCellValue = (type: UpdateCellValueType, cell: Cell) => {
+		if (!matrix) return;
+
+		const targetRow = matrix.find((r) => r.id === cell.rowId);
+		if (!targetRow) return;
+		const targetCell = targetRow.cells.find((c) => c.id === cell.id);
+		if (!targetCell) return;
+
+		if (
+			(type === 'increment' && targetCell.amount >= DEFAULT_CONFIG.maxAmount) ||
+			(type === 'decrement' && targetCell.amount <= DEFAULT_CONFIG.minAmount)
+		) {
+			return;
+		}
+
+		const delta = type === 'increment' ? 1 : type === 'decrement' ? -1 : null;
+		if (delta === null) {
+			throw new Error('Unknown update type');
+		}
+
+		const nextAmount = targetCell.amount + delta;
+
+		setMatrix((m) => {
+			if (!m) return m;
+
+			return m.map((r) => {
+				if (r.id !== cell.rowId) return r;
+
+				return {
+					...r,
+					cells: r.cells.map((c) =>
+						c.id === cell.id ? { ...c, amount: nextAmount } : c
+					),
+				};
+			});
+		});
+	};
+
 	return (
 		<MatrixStateContext value={matrix}>
-			<MatrixDispatchContext value={{ setMatrix, generateMatrix }}>
+			<MatrixDispatchContext
+				value={{ setMatrix, generateMatrix, updateCellValue }}>
 				{children}
 			</MatrixDispatchContext>
 		</MatrixStateContext>

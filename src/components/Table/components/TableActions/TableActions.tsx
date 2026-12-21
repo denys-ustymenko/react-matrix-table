@@ -4,7 +4,7 @@ import {
 	useNearestHighlightDispatch,
 } from '@/context/HighlightContext/hooks.ts';
 import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import type { MatrixRow } from '@/context/MatrixContext/types.ts';
+import type { MatrixRow } from '@/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import { generateMatrixRow } from '@/utils/generateMatrixRow.ts';
 

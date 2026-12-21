@@ -17,8 +17,8 @@ function App() {
 						</p>
 						<p>
 							Once generated, you can add new rows at the bottom, remove any
-							row, and click a cell to increase its value by 1. Hover over a row
-							sum to switch its values to percentages with a heatmap.
+							row, and change cell value by 1. Hover over a row sum to switch
+							its values to percentages with a heatmap.
 						</p>
 
 						<InitializationForm />

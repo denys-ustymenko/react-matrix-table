@@ -1,5 +1,6 @@
 :root {
-	--table-cell-padding: 0.75rem 1rem;
+	--table-cell-padding: 0 1rem;
+	--table-head-padding: 0.75rem 1rem;
 
 	--table-cell-accent-bg: #303238;
 
@@ -13,7 +14,7 @@
 	--table-transition: 0.15s ease;
 
 	@media (max-width: 600px) {
-		--table-cell-padding: 0.625rem 0.75rem;
+		--table-head-padding: 0.625rem 0.75rem;
 	}
 }
 
@@ -27,7 +28,7 @@
 }
 
 .data-table thead th {
-	padding: var(--table-cell-padding);
+	padding: var(--table-head-padding);
 	background-color: var(--table-cell-accent-bg);
 	color: var(--text-muted);
 	font-weight: 600;
@@ -39,7 +40,8 @@
 }
 
 .data-table td {
-	padding: var(--table-cell-padding);
+	min-width: 120px;
+	padding: var(--table-head-padding);
 	text-align: center;
 	border-bottom: 1px solid var(--border-color);
 	border-right: 1px solid var(--border-color);
@@ -52,6 +54,26 @@
 .data-table th:last-child,
 .data-table td:last-child {
 	border-right: none;
+}
+
+.cell-value {
+	margin: 0 auto;
+	position: relative;
+	width: fit-content;
+}
+
+.data-table td .actions {
+	position: absolute;
+	top: 50%;
+	line-height: 0;
+}
+.data-table td .actions_left {
+	left: 0;
+	transform: translate(calc(-100% - 8px), -50%);
+}
+.data-table td .actions_right {
+	right: 0;
+	transform: translate(calc(100% + 8px), -50%);
 }
 
 /* Interactive cells */
@@ -81,6 +103,7 @@
 /* First column */
 .data-table .row-label {
 	position: sticky;
+	z-index: 1;
 	left: 0;
 
 	padding-inline: 1rem;

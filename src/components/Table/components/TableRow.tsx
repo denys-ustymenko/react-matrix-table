@@ -3,7 +3,7 @@ import { useState } from 'react';
 import trashIcon from '@/assets/trash.svg';
 import TableCell from '@/components/Table/components/TableCell.tsx';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import type { MatrixRow } from '@/context/MatrixContext/types.ts';
+import type { MatrixRow } from '@/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import { cn } from '@/utils/cn.ts';
 
@@ -56,7 +56,7 @@ const TableRow = ({ row, index }: Props) => {
 			{row.cells.map((cell) => (
 				<TableCell
 					key={cell.id}
-					amount={cell.amount}
+					cell={cell}
 					isActive={isActive}
 					rowSum={rowSum}
 					rowMax={row.maxRowValue}
