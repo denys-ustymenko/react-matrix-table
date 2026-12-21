@@ -2,8 +2,8 @@ import './Table.css';
 
 import PercentileRow from '@/components/Table/components/PercentileRow.tsx';
 import TableActions from '@/components/Table/components/TableActions/TableActions.tsx';
-import TableBody from '@/components/Table/components/TableBody/TableBody.tsx';
 import TableHead from '@/components/Table/components/TableHead.tsx';
+import TableRow from '@/components/Table/components/TableRow.tsx';
 import { useMatrix } from '@/context/MatrixContext/hooks.ts';
 
 import styles from './Table.module.css';
@@ -18,7 +18,13 @@ const Table = () => {
 			<div className={styles.wrapper}>
 				<table className='data-table'>
 					<TableHead />
-					<TableBody />
+
+					<tbody>
+						{matrix.map((row, i) => (
+							<TableRow key={row.id} row={row} index={i} />
+						))}
+					</tbody>
+
 					<tfoot>
 						<PercentileRow />
 					</tfoot>

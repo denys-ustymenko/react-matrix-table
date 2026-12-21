@@ -1,13 +1,13 @@
 import InitializationForm from '@/components/InitializationForm/InitializationForm.tsx';
 import Table from '@/components/Table/Table.tsx';
+import { HighlightContextProvider } from '@/context/HighlightContext/HighlightContextProvider.tsx';
 import { MatrixContextProvider } from '@/context/MatrixContext/MatrixContextProvider.tsx';
-import { TableParamsContextProvider } from '@/context/TableParamsContext/TableParamsContextProvider.tsx';
 import Card from '@/ui/Card/Card.tsx';
 
 function App() {
 	return (
 		<MatrixContextProvider>
-			<TableParamsContextProvider>
+			<HighlightContextProvider>
 				<div className='app'>
 					<Card>
 						<p>
@@ -26,7 +26,7 @@ function App() {
 						<Table />
 					</Card>
 				</div>
-			</TableParamsContextProvider>
+			</HighlightContextProvider>
 		</MatrixContextProvider>
 	);
 }

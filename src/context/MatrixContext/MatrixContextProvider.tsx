@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
 import {
 	MatrixDispatchContext,
@@ -14,7 +14,7 @@ export const MatrixContextProvider = ({
 }) => {
 	const [matrix, setMatrix] = useState<Matrix | null>(null);
 
-	const generateMatrix = useCallback((rows: number, columns: number) => {
+	const generateMatrix = (rows: number, columns: number): Matrix => {
 		const newMatrix: Matrix = [];
 
 		for (let r = 0; r < rows; r++) {
@@ -23,7 +23,9 @@ export const MatrixContextProvider = ({
 		}
 
 		setMatrix(newMatrix);
-	}, []);
+
+		return newMatrix;
+	};
 
 	return (
 		<MatrixStateContext value={matrix}>

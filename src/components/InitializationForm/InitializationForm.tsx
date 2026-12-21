@@ -12,8 +12,11 @@ import {
 	getNearestCellsOptions,
 	getNearestCellsPlaceholder,
 } from '@/components/InitializationForm/utils.ts';
+import {
+	useHighlightBucketsDispatch,
+	useNearestHighlightDispatch,
+} from '@/context/HighlightContext/hooks.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
 import Button from '@/ui/Button/Button.tsx';
 import Input from '@/ui/Input/Input.tsx';
 
@@ -29,7 +32,8 @@ const InitializationForm = () => {
 	// for babel-plugin-react-compiler + RHF
 	'use no memo';
 
-	const setTableParams = useSetTableParams();
+	const setNearestHighlight = useNearestHighlightDispatch();
+	const { fillBuckets } = useHighlightBucketsDispatch();
 	const { generateMatrix } = useMatrixDispatch();
 
 	const {
@@ -86,8 +90,9 @@ const InitializationForm = () => {
 		const { rows, columns, nearest_cells } = data;
 		if (rows == null || columns == null || nearest_cells == null) return;
 
-		setTableParams({ nearest_cells });
-		generateMatrix(rows, columns);
+		const matrix = generateMatrix(rows, columns);
+		setNearestHighlight(nearest_cells);
+		fillBuckets(matrix);
 		handleReset();
 	};
 

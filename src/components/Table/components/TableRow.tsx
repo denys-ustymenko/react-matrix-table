@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import trashIcon from '@/assets/trash.svg';
-import TableCell from '@/components/Table/components/TableBody/components/TableCell.tsx';
+import TableCell from '@/components/Table/components/TableCell.tsx';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import type { MatrixRow } from '@/context/MatrixContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
@@ -32,7 +32,7 @@ const TableRow = ({ row, index }: Props) => {
 
 		setMatrix((m) => {
 			if (!m) return null;
-			const next = m.filter((_, i) => i !== index);
+			const next = m.filter((r) => r.id !== row.id);
 			return next.length === 0 ? null : next;
 		});
 	};
@@ -53,10 +53,10 @@ const TableRow = ({ row, index }: Props) => {
 				</div>
 			</th>
 
-			{row.cells.map(({ id, amount }) => (
+			{row.cells.map((cell) => (
 				<TableCell
-					key={id}
-					amount={amount}
+					key={cell.id}
+					amount={cell.amount}
 					isActive={isActive}
 					rowSum={rowSum}
 					rowMax={row.maxRowValue}

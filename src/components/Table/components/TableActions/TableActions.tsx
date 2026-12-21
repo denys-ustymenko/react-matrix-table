@@ -1,16 +1,20 @@
 import { DEFAULT_CONFIG } from '@/constants.ts';
+import {
+	useHighlightBucketsDispatch,
+	useNearestHighlightDispatch,
+} from '@/context/HighlightContext/hooks.ts';
 import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import type { MatrixRow } from '@/context/MatrixContext/types.ts';
-import { useSetTableParams } from '@/context/TableParamsContext/hooks.ts';
 import Button from '@/ui/Button/Button.tsx';
 import { generateMatrixRow } from '@/utils/generateMatrixRow.ts';
 
 import styles from './TableActions.module.css';
 
 const TableActions = () => {
-	const setTableParams = useSetTableParams();
 	const matrix = useMatrix();
 	const { setMatrix } = useMatrixDispatch();
+	const setNearestHighlight = useNearestHighlightDispatch();
+	const { setHighlightBuckets } = useHighlightBucketsDispatch();
 
 	const handleAddRow = () => {
 		if (!matrix) return;
@@ -24,7 +28,8 @@ const TableActions = () => {
 
 	const handleDeleteTable = () => {
 		if (!confirm('Are you sure you want to delete this table?')) return;
-		setTableParams(null);
+		setNearestHighlight(null);
+		setHighlightBuckets(null);
 		setMatrix(null);
 	};
 

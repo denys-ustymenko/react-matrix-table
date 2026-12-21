@@ -3,6 +3,7 @@ import type { Dispatch, SetStateAction } from 'react';
 export interface Cell {
 	id: string;
 	amount: number;
+	rowId: string;
 }
 export interface MatrixRow {
 	id: string;
@@ -13,5 +14,5 @@ export type Matrix = MatrixRow[];
 
 export interface MatrixDispatch {
 	setMatrix: Dispatch<SetStateAction<Matrix | null>>;
-	generateMatrix: (rows: number, columns: number) => void;
+	generateMatrix: (rows: number, columns: number) => Matrix;
 }

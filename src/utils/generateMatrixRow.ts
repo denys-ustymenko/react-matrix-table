@@ -18,6 +18,7 @@ export const generateMatrixRow = (columnsCount: number): MatrixRow => {
 		row.cells.push({
 			id: crypto.randomUUID(),
 			amount,
+			rowId: row.id,
 		});
 	}
 
