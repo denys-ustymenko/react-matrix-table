@@ -50,15 +50,15 @@ export const MatrixContextProvider = ({
 
 		const nextAmount = targetCell.amount + delta;
 
-		setMatrix((m) => {
-			if (!m) return m;
+		setMatrix((prev) => {
+			if (!prev) return prev;
 
-			return m.map((r) => {
-				if (r.id !== cell.rowId) return r;
+			return prev.map((row) => {
+				if (row.id !== cell.rowId) return row;
 
 				return {
-					...r,
-					cells: r.cells.map((c) =>
+					...row,
+					cells: row.cells.map((c) =>
 						c.id === cell.id ? { ...c, amount: nextAmount } : c
 					),
 				};

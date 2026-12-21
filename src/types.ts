@@ -1,14 +1,14 @@
-export type Cell = {
+export interface Cell {
 	id: string;
 	amount: number;
 	rowId: string;
-};
+}
 
-export type MatrixRow = {
+export interface MatrixRow {
 	id: string;
 	cells: Cell[];
 	maxRowValue: number;
-};
+}
 
 export type Matrix = MatrixRow[];
 

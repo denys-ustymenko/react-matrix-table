@@ -1,11 +1,12 @@
 import { useState } from 'react';
 
 import trashIcon from '@/assets/trash.svg';
-import TableCell from '@/components/Table/components/TableCell.tsx';
+import TableCell from '@/components/Table/components/TableRow/components/TableCell.tsx';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import type { MatrixRow } from '@/types.ts';
 import Button from '@/ui/Button/Button.tsx';
-import { cn } from '@/utils/cn.ts';
+
+import styles from './TableRow.module.css';
 
 interface Props {
 	row: MatrixRow;
@@ -30,17 +31,17 @@ const TableRow = ({ row, index }: Props) => {
 	const handleDeleteRow = () => {
 		if (!confirm(`Are you sure you want to delete row #${index + 1}?`)) return;
 
-		setMatrix((m) => {
-			if (!m) return null;
-			const next = m.filter((r) => r.id !== row.id);
+		setMatrix((prev) => {
+			if (!prev) return null;
+			const next = prev.filter((r) => r.id !== row.id);
 			return next.length === 0 ? null : next;
 		});
 	};
 
 	return (
 		<tr>
-			<th className='row-label'>
-				<div className='row-label-wrapper'>
+			<th className={styles.label}>
+				<div className={styles.wrapper}>
 					Row {index + 1}
 					<Button
 						isActionIcon
@@ -64,7 +65,7 @@ const TableRow = ({ row, index }: Props) => {
 			))}
 
 			<td
-				className={cn('row-sum', isActive && 'is-active')}
+				className={styles.sum}
 				onPointerOver={handleHoverSum}
 				onPointerLeave={handleUnHoverSum}>
 				{rowSum}

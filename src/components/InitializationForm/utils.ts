@@ -3,8 +3,7 @@ import type { RegisterOptions } from 'react-hook-form';
 import type { FormValues } from '@/components/InitializationForm/types.ts';
 import { DEFAULT_CONFIG } from '@/constants.ts';
 
-const getMaxAllovedValue = (rows: number, columns: number) =>
-	rows * columns - 1;
+// Table dimension
 
 export const getDimensionOptions = (name: string, onChange: () => void) => ({
 	valueAsNumber: true,
@@ -27,18 +26,25 @@ export const getDimensionOptions = (name: string, onChange: () => void) => ({
 	onChange,
 });
 
-export const getMaxNearestCells = (
+// Nearest highlighted cells
+
+const getMaxAllowedValue = (rows: number, columns: number) =>
+	rows * columns - 1;
+
+const getMaxNearestCells = (
 	rows?: number | null,
 	columns?: number | null
 ): number | null => {
 	if (!rows || !columns) return null;
-	return getMaxAllovedValue(rows, columns);
+	return getMaxAllowedValue(rows, columns);
 };
 
 export const getNearestCellsPlaceholder = (
-	max: number | null,
-	disabled: boolean
+	disabled: boolean,
+	rows?: number | null,
+	columns?: number | null
 ) => {
+	const max = getMaxNearestCells(rows, columns);
 	if (disabled || !max) return 'Fill valid rows and columns first';
 	if (max === 1) return 'Must be 1';
 	return `1–${max}, integer`;
@@ -46,7 +52,7 @@ export const getNearestCellsPlaceholder = (
 
 export const getNearestCellsOptions = (): RegisterOptions<
 	FormValues,
-	'nearest_cells'
+	'nearestCells'
 > => ({
 	valueAsNumber: true,
 	required: 'Nearest Cells is required',
@@ -55,7 +61,7 @@ export const getNearestCellsOptions = (): RegisterOptions<
 		if (!Number.isInteger(value)) return 'Must be an integer';
 		if (!rows || !columns) return true;
 
-		const maxValue = getMaxAllovedValue(rows, columns);
+		const maxValue = getMaxAllowedValue(rows, columns);
 		if (!value) return true;
 		return value <= maxValue || `Maximum value is ${maxValue}`;
 	},

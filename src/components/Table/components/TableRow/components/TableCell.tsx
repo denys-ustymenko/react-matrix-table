@@ -5,6 +5,9 @@ import { useHighlightBucketsDispatch } from '@/context/HighlightContext/hooks.ts
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import type { Cell, UpdateCellValueType } from '@/types.ts';
 import Button from '@/ui/Button/Button.tsx';
+import { cn } from '@/utils/cn.ts';
+
+import styles from './TableCell.module.css';
 
 interface Props {
 	cell: Cell;
@@ -31,16 +34,16 @@ const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 		<td
 			onPointerEnter={() => setIsHovered(true)}
 			onPointerLeave={() => setIsHovered(false)}
-			className='matrix-cell'
+			className={styles.cell}
 			style={{
 				backgroundImage: isActive
 					? `linear-gradient(to top, rgba(120, 120, 120,0.3) ${heatPct}%, transparent ${heatPct}%)`
 					: undefined,
 			}}>
-			<div className='cell-value'>
+			<div className={styles.wrapper}>
 				{isHovered && (
 					<Button
-						className='actions actions_left'
+						className={cn(styles.button, styles.button_left)}
 						isActionIcon
 						variant='outline'
 						disabled={amount <= DEFAULT_CONFIG.minAmount}
@@ -55,7 +58,7 @@ const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 
 				{isHovered && (
 					<Button
-						className='actions actions_right'
+						className={cn(styles.button, styles.button_right)}
 						isActionIcon
 						variant='outline'
 						disabled={amount >= DEFAULT_CONFIG.maxAmount}

@@ -53,11 +53,11 @@ export const HighlightContextProvider = ({
 			return;
 		}
 
-		setHighlightBuckets((hb) => {
-			if (!hb) return hb;
+		setHighlightBuckets((prev) => {
+			if (!prev) return prev;
 
-			const next: HighlightBuckets = { ...hb };
-			const prevBucket = hb[cell.amount];
+			const next: HighlightBuckets = { ...prev };
+			const prevBucket = prev[cell.amount];
 
 			if (prevBucket) {
 				const updatedPrev = new Set(prevBucket);
@@ -70,7 +70,7 @@ export const HighlightContextProvider = ({
 				}
 			}
 
-			const nextBucket = new Set(next[nextAmount] ?? hb[nextAmount]);
+			const nextBucket = new Set(next[nextAmount] ?? prev[nextAmount]);
 			nextBucket.add(cell.id);
 			next[nextAmount] = nextBucket;
 

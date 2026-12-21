@@ -1,0 +1,45 @@
+.label {
+	position: sticky;
+	z-index: 1;
+	left: 0;
+
+	padding-inline: 1rem;
+	border-right: 1px solid var(--border-color);
+
+	background-color: var(--table-cell-accent-bg);
+	color: var(--text-muted);
+
+	font-weight: 600;
+
+	@media (max-width: 500px) {
+		padding-inline: 0.75rem;
+	}
+}
+
+.wrapper {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
+}
+
+.sum {
+	min-width: 120px;
+	padding: var(--table-cell-padding);
+	border-bottom: 1px solid var(--border-color);
+
+	background-color: var(--table-sum-bg);
+	color: var(--text-muted);
+
+	font-weight: 600;
+	text-align: center;
+
+	transition:
+		background-color var(--table-transition),
+		color var(--table-transition);
+}
+
+.sum:hover {
+	background-color: var(--table-sum-bg-hover);
+	color: var(--text-color);
+}

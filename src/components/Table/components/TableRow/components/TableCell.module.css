@@ -1,0 +1,48 @@
+.cell {
+	min-width: 120px;
+	padding: var(--table-cell-padding);
+
+	border-bottom: 1px solid var(--border-color);
+	border-right: 1px solid var(--border-color);
+
+	font-variant-numeric: tabular-nums;
+
+	transition:
+		background-color var(--table-transition),
+		color var(--table-transition);
+}
+
+.cell:hover {
+	background-color: var(--surface-hover);
+}
+
+.cell:active {
+	color: var(--table-highlight-color);
+}
+
+.cell_highlighted {
+	background-color: var(--table-highlight-bg);
+	color: var(--table-highlight-color);
+}
+
+.wrapper {
+	margin: 0 auto;
+	position: relative;
+	width: fit-content;
+}
+
+.button {
+	position: absolute;
+	top: 50%;
+	line-height: 0;
+}
+
+.button_left {
+	left: 0;
+	transform: translate(calc(-100% - 8px), -50%);
+}
+
+.button_right {
+	right: 0;
+	transform: translate(calc(100% + 8px), -50%);
+}

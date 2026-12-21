@@ -17,6 +17,25 @@
 	--text-muted: #9da0a8;
 
 	--transition: 0.2s ease;
+
+	/* Table vars */
+
+	--table-cell-padding: 0.625rem 0.75rem;
+
+	--table-cell-accent-bg: #303238;
+
+	--table-highlight-color: #a5aaff;
+	--table-highlight-bg: rgba(100, 108, 255, 0.18);
+	--table-highlight-bg-hover: rgba(100, 108, 255, 0.28);
+
+	--table-sum-bg: rgba(255, 255, 255, 0.03);
+	--table-sum-bg-hover: rgba(100, 108, 255, 0.12);
+
+	--table-transition: 0.15s ease;
+
+	@media (min-width: 500px) {
+		--table-cell-padding: 0.75rem 1rem;
+	}
 }
 
 * {

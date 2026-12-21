@@ -3,6 +3,8 @@ import { useMemo } from 'react';
 import { useMatrix } from '@/context/MatrixContext/hooks.ts';
 import { calcPercentile } from '@/utils/calcPercentile.ts';
 
+import styles from './PercentileRow.module.css';
+
 const PercentileRow = () => {
 	const matrix = useMatrix();
 
@@ -20,10 +22,12 @@ const PercentileRow = () => {
 	}, [matrix]);
 
 	return (
-		<tr className='percentile-row'>
-			<th className='row-label'>P60</th>
+		<tr className={styles.row}>
+			<th className={styles.label}>P60</th>
 			{percentiles.map((p, i) => (
-				<td key={i}>{Math.round(p * 10) / 10}</td>
+				<td key={i} className={styles.cell}>
+					{Math.round(p * 10) / 10}
+				</td>
 			))}
 			<td></td>
 		</tr>
