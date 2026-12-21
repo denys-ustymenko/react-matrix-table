@@ -26,6 +26,17 @@ const TableActions = () => {
 		const newRow: MatrixRow = generateMatrixRow(columnsCount);
 
 		setMatrix((m) => m && [...m, newRow]);
+		setHighlightBuckets((prev) => {
+			if (!prev) return prev;
+
+			const next = { ...prev };
+
+			for (const { id, amount } of newRow.cells) {
+				(next[amount] ??= new Set()).add(id);
+			}
+
+			return next;
+		});
 	};
 
 	const handleDeleteTable = () => {
