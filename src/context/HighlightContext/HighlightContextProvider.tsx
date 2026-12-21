@@ -1,5 +1,3 @@
-import { type ReactNode, useState } from 'react';
-
 import { DEFAULT_CONFIG } from '@/constants.ts';
 import {
 	HighlightBucketsDispatchContext,
@@ -12,6 +10,7 @@ import type {
 	NearestHighlight,
 } from '@/context/HighlightContext/types.ts';
 import type { Cell, Matrix, UpdateCellValueType } from '@/types.ts';
+import { type ReactNode, useState } from 'react';
 
 export const HighlightContextProvider = ({
 	children,
@@ -47,8 +46,8 @@ export const HighlightContextProvider = ({
 		const nextAmount = cell.amount + delta;
 
 		if (
-			nextAmount <= DEFAULT_CONFIG.minAmount ||
-			nextAmount >= DEFAULT_CONFIG.maxAmount
+			nextAmount < DEFAULT_CONFIG.minAmount ||
+			nextAmount > DEFAULT_CONFIG.maxAmount
 		) {
 			return;
 		}
