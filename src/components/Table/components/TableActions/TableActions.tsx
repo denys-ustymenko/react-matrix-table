@@ -4,6 +4,7 @@ import {
 	useNearestHighlightDispatch,
 } from '@/context/HighlightContext/hooks.ts';
 import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
+import { useTableInitDispatch } from '@/context/TableInitContext/hooks.ts';
 import type { MatrixRow } from '@/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import { generateMatrixRow } from '@/utils/generateMatrixRow.ts';
@@ -15,6 +16,7 @@ const TableActions = () => {
 	const { setMatrix } = useMatrixDispatch();
 	const setNearestHighlight = useNearestHighlightDispatch();
 	const { setHighlightBuckets } = useHighlightBucketsDispatch();
+	const setTableInit = useTableInitDispatch();
 
 	const handleAddRow = () => {
 		if (!matrix) return;
@@ -31,6 +33,7 @@ const TableActions = () => {
 		setNearestHighlight(null);
 		setHighlightBuckets(null);
 		setMatrix(null);
+		setTableInit(false);
 	};
 
 	return (

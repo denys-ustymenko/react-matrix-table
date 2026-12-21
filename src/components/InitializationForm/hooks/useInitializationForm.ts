@@ -12,6 +12,7 @@ import {
 	useNearestHighlightDispatch,
 } from '@/context/HighlightContext/hooks.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
+import { useTableInitDispatch } from '@/context/TableInitContext/hooks.ts';
 
 const DEFAULT_VALUES: FormValues = {
 	rows: null,
@@ -23,6 +24,7 @@ export const useInitializationForm = () => {
 	const { generateMatrix } = useMatrixDispatch();
 	const setNearestHighlight = useNearestHighlightDispatch();
 	const { fillBuckets } = useHighlightBucketsDispatch();
+	const setTableInit = useTableInitDispatch();
 
 	const {
 		register,
@@ -82,6 +84,7 @@ export const useInitializationForm = () => {
 		const matrix = generateMatrix(rows, columns);
 		setNearestHighlight(nearestCells);
 		fillBuckets(matrix);
+		setTableInit(true);
 		handleReset();
 	};
 

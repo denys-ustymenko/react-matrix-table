@@ -1,10 +1,10 @@
-import { useState } from 'react';
-
 import trashIcon from '@/assets/trash.svg';
 import TableCell from '@/components/Table/components/TableRow/components/TableCell.tsx';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
+import { useTableInitDispatch } from '@/context/TableInitContext/hooks.ts';
 import type { MatrixRow } from '@/types.ts';
 import Button from '@/ui/Button/Button.tsx';
+import { useState } from 'react';
 
 import styles from './TableRow.module.css';
 
@@ -15,6 +15,7 @@ interface Props {
 
 const TableRow = ({ row, index }: Props) => {
 	const { setMatrix } = useMatrixDispatch();
+	const setTableInit = useTableInitDispatch();
 
 	const [isActive, setIsActive] = useState(false);
 
@@ -31,11 +32,16 @@ const TableRow = ({ row, index }: Props) => {
 	const handleDeleteRow = () => {
 		if (!confirm(`Are you sure you want to delete row #${index + 1}?`)) return;
 
+		let lastRow = false;
+
 		setMatrix((prev) => {
 			if (!prev) return null;
 			const next = prev.filter((r) => r.id !== row.id);
+			if (next.length === 0) lastRow = true;
 			return next.length === 0 ? null : next;
 		});
+
+		if (lastRow) setTableInit(false);
 	};
 
 	return (

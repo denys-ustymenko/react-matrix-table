@@ -29,7 +29,7 @@ const InitializationForm = () => {
 			<Input
 				required
 				type='number'
-				label='Rows (M)'
+				label='Rows (R)'
 				placeholder='1–100, integer'
 				{...getErrorProps('rows')}
 				{...register(
@@ -40,7 +40,7 @@ const InitializationForm = () => {
 			<Input
 				required
 				type='number'
-				label='Columns (N)'
+				label='Columns (C)'
 				placeholder='1–100, integer'
 				{...getErrorProps('columns')}
 				{...register(
