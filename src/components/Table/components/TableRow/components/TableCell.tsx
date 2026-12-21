@@ -32,6 +32,7 @@ const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 
 	return (
 		<td
+			data-cell-id={cell.id}
 			onPointerEnter={() => setIsHovered(true)}
 			onPointerLeave={() => setIsHovered(false)}
 			className={styles.cell}

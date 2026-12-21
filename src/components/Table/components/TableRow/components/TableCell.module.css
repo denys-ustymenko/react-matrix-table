@@ -23,6 +23,7 @@
 .cell_highlighted {
 	background-color: var(--table-highlight-bg);
 	color: var(--table-highlight-color);
+	transition: none;
 }
 
 .wrapper {
