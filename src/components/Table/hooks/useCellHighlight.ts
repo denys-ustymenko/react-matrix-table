@@ -4,7 +4,7 @@ import cellStyles from '@/components/Table/components/TableRow/components/TableC
 import { DEFAULT_CONFIG } from '@/constants.ts';
 import { useNearestHighlight } from '@/context/HighlightContext/hooks.ts';
 import { useMatrix } from '@/context/MatrixContext/hooks.ts';
-import type { Matrix } from '@/types.ts';
+import type { Matrix } from '@/context/MatrixContext/types.ts';
 
 interface CellPosition {
 	row: number;

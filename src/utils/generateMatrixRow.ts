@@ -1,4 +1,4 @@
-import type { MatrixRow } from '@/types.ts';
+import type { MatrixRow } from '@/context/MatrixContext/types.ts';
 import { getRandomThreeDigitNumber } from '@/utils/getRandomThreeDigitNumber.ts';
 
 export const generateMatrixRow = (columnsCount: number): MatrixRow => {

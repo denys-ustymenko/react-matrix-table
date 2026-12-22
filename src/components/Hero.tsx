@@ -1,10 +1,10 @@
 import InitializationForm from '@/components/InitializationForm/InitializationForm.tsx';
 import Table from '@/components/Table/Table.tsx';
-import { useTableInitState } from '@/context/TableInitContext/hooks.ts';
+import { useIsMatrixInitialized } from '@/context/MatrixContext/hooks.ts';
 import Card from '@/ui/Card/Card.tsx';
 
 const Hero = () => {
-	const isTableInit = useTableInitState();
+	const isInitialized = useIsMatrixInitialized();
 
 	return (
 		<Card>
@@ -19,7 +19,7 @@ const Hero = () => {
 				percentages with a heatmap.
 			</p>
 
-			{isTableInit ? <Table /> : <InitializationForm />}
+			{isInitialized ? <Table /> : <InitializationForm />}
 		</Card>
 	);
 };

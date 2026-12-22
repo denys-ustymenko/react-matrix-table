@@ -2,7 +2,10 @@ import { useState } from 'react';
 
 import { DEFAULT_CONFIG } from '@/constants.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
-import type { Cell, UpdateCellValueType } from '@/types.ts';
+import type {
+	Cell,
+	UpdateCellValueType,
+} from '@/context/MatrixContext/types.ts';
 import Button from '@/ui/Button/Button.tsx';
 import { cn } from '@/utils/cn.ts';
 
@@ -18,13 +21,13 @@ interface Props {
 const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 	const [isHovered, setIsHovered] = useState(false);
 
-	const { updateCellValue } = useMatrixDispatch();
+	const dispatch = useMatrixDispatch();
 
 	const { amount } = cell;
 	const heatPct = Math.round((amount / rowMax) * 100);
 
 	const handleChangeCellValue = (type: UpdateCellValueType) => {
-		updateCellValue(type, cell);
+		dispatch({ type: 'updateCellValue', payload: { updateType: type, cell } });
 	};
 
 	return (

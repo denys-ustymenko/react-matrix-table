@@ -1,9 +1,40 @@
-import type { Dispatch, SetStateAction } from 'react';
+import type { Dispatch } from 'react';
 
-import type { Cell, Matrix, UpdateCellValueType } from '@/types.ts';
-
-export interface MatrixDispatch {
-	setMatrix: Dispatch<SetStateAction<Matrix | null>>;
-	generateMatrix: (rows: number, columns: number) => Matrix;
-	updateCellValue: (type: UpdateCellValueType, cell: Cell) => void;
+export interface Cell {
+	id: string;
+	amount: number;
+	rowId: string;
 }
+
+export interface MatrixRow {
+	id: string;
+	cells: Cell[];
+	maxRowValue: number;
+}
+
+export type Matrix = MatrixRow[];
+
+export type UpdateCellValueType = 'increment' | 'decrement';
+
+export type MatrixAction =
+	| {
+			type: 'generate';
+			payload: { rows: number; columns: number };
+	  }
+	| {
+			type: 'addRow';
+	  }
+	| {
+			type: 'deleteRow';
+			payload: { id: string };
+	  }
+	| {
+			type: 'updateCellValue';
+			payload: { updateType: UpdateCellValueType; cell: Cell };
+	  }
+	| {
+			type: 'reset';
+	  };
+
+export type MatrixState = Matrix | null;
+export type MatrixDispatch = Dispatch<MatrixAction>;
