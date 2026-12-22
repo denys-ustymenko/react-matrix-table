@@ -43,6 +43,8 @@ const Table = () => {
 
 	return (
 		<div className={styles.container}>
+			<TableActions />
+
 			<div className={styles.wrapper}>
 				<table className={styles.table}>
 					<TableHead columnsCount={columnsCount} />
@@ -62,7 +64,6 @@ const Table = () => {
 					</tfoot>
 				</table>
 			</div>
-			<TableActions />
 		</div>
 	);
 };

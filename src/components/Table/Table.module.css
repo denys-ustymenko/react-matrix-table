@@ -1,7 +1,11 @@
 .container {
+	--space: 0.75rem;
+
+	padding-top: var(--space);
+
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
+	gap: var(--space);
 }
 
 .wrapper {
