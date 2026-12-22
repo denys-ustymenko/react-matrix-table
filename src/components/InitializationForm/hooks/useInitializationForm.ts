@@ -7,10 +7,7 @@ import {
 
 import type { FormValues } from '@/components/InitializationForm/types.ts';
 import { getNearestCellsPlaceholder } from '@/components/InitializationForm/utils.ts';
-import {
-	useHighlightBucketsDispatch,
-	useNearestHighlightDispatch,
-} from '@/context/HighlightContext/hooks.ts';
+import { useNearestHighlightDispatch } from '@/context/HighlightContext/hooks.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import { useTableInitDispatch } from '@/context/TableInitContext/hooks.ts';
 
@@ -23,7 +20,6 @@ const DEFAULT_VALUES: FormValues = {
 export const useInitializationForm = () => {
 	const { generateMatrix } = useMatrixDispatch();
 	const setNearestHighlight = useNearestHighlightDispatch();
-	const { fillBuckets } = useHighlightBucketsDispatch();
 	const setTableInit = useTableInitDispatch();
 
 	const {
@@ -81,9 +77,8 @@ export const useInitializationForm = () => {
 		const { rows, columns, nearestCells } = data;
 		if (rows == null || columns == null || nearestCells == null) return;
 
-		const matrix = generateMatrix(rows, columns);
+		generateMatrix(rows, columns);
 		setNearestHighlight(nearestCells);
-		fillBuckets(matrix);
 		setTableInit(true);
 		handleReset();
 	};

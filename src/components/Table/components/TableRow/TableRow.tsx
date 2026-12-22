@@ -2,10 +2,7 @@ import { useState } from 'react';
 
 import trashIcon from '@/assets/trash.svg';
 import TableCell from '@/components/Table/components/TableRow/components/TableCell.tsx';
-import {
-	useHighlightBucketsDispatch,
-	useNearestHighlightDispatch,
-} from '@/context/HighlightContext/hooks.ts';
+import { useNearestHighlightDispatch } from '@/context/HighlightContext/hooks.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import { useTableInitDispatch } from '@/context/TableInitContext/hooks.ts';
 import type { MatrixRow } from '@/types.ts';
@@ -21,7 +18,6 @@ interface Props {
 const TableRow = ({ row, index }: Props) => {
 	const { setMatrix } = useMatrixDispatch();
 	const setTableInit = useTableInitDispatch();
-	const { setHighlightBuckets } = useHighlightBucketsDispatch();
 	const setNearestHighlight = useNearestHighlightDispatch();
 
 	const [isActive, setIsActive] = useState(false);
@@ -46,28 +42,6 @@ const TableRow = ({ row, index }: Props) => {
 			const next = prev.filter((r) => r.id !== row.id);
 			if (next.length === 0) lastRow = true;
 			return next.length === 0 ? null : next;
-		});
-
-		setHighlightBuckets((prev) => {
-			if (!prev) return null;
-
-			const next = { ...prev };
-
-			for (const { id, amount } of row.cells) {
-				const bucket = next[amount];
-				if (!bucket) continue;
-
-				const updatedBucket = new Set(bucket);
-				updatedBucket.delete(id);
-
-				if (updatedBucket.size === 0) {
-					delete next[amount];
-				} else {
-					next[amount] = updatedBucket;
-				}
-			}
-
-			return Object.keys(next).length === 0 ? null : next;
 		});
 
 		if (lastRow) {

@@ -1,8 +1,5 @@
 import { DEFAULT_CONFIG } from '@/constants.ts';
-import {
-	useHighlightBucketsDispatch,
-	useNearestHighlightDispatch,
-} from '@/context/HighlightContext/hooks.ts';
+import { useNearestHighlightDispatch } from '@/context/HighlightContext/hooks.ts';
 import { useMatrix, useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import { useTableInitDispatch } from '@/context/TableInitContext/hooks.ts';
 import type { MatrixRow } from '@/types.ts';
@@ -15,7 +12,6 @@ const TableActions = () => {
 	const matrix = useMatrix();
 	const { setMatrix } = useMatrixDispatch();
 	const setNearestHighlight = useNearestHighlightDispatch();
-	const { setHighlightBuckets } = useHighlightBucketsDispatch();
 	const setTableInit = useTableInitDispatch();
 
 	const handleAddRow = () => {
@@ -25,24 +21,12 @@ const TableActions = () => {
 		const columnsCount = matrix?.[0].cells.length ?? 0;
 		const newRow: MatrixRow = generateMatrixRow(columnsCount);
 
-		setMatrix((m) => m && [...m, newRow]);
-		setHighlightBuckets((prev) => {
-			if (!prev) return prev;
-
-			const next = { ...prev };
-
-			for (const { id, amount } of newRow.cells) {
-				(next[amount] ??= new Set()).add(id);
-			}
-
-			return next;
-		});
+		setMatrix((prev) => prev && [...prev, newRow]);
 	};
 
 	const handleDeleteTable = () => {
 		if (!confirm('Are you sure you want to delete this table?')) return;
 		setNearestHighlight(null);
-		setHighlightBuckets(null);
 		setMatrix(null);
 		setTableInit(false);
 	};

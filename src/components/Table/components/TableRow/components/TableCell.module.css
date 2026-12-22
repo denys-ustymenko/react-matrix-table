@@ -26,6 +26,10 @@
 	transition: none;
 }
 
+[data-instant-highlight='true'] .cell {
+	transition: none;
+}
+
 .wrapper {
 	margin: 0 auto;
 	position: relative;

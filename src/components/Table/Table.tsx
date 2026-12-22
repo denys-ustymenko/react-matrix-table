@@ -11,17 +11,34 @@ import styles from './Table.module.css';
 
 const Table = () => {
 	const matrix = useMatrix();
-	const { tbodyRef, handleHighlightCell, handleClearHighlight } =
-		useCellHighlight();
+	const {
+		tbodyRef,
+		isInstantHighlight,
+		handleHighlightCell,
+		handleClearHighlight,
+	} = useCellHighlight();
 
 	if (!matrix) return null;
 
-	const columnsCount = matrix?.[0].cells.length ?? 0;
+	const columnsCount = matrix[0].cells.length ?? 0;
 
 	const handlePointerOver = (e: PointerEvent<HTMLTableSectionElement>) => {
 		const target = e.target instanceof Element ? e.target : null;
-		const cellEl = target?.closest<HTMLTableCellElement>('td[data-cell-id]');
-		handleHighlightCell(cellEl?.dataset.cellId ?? null);
+		const cellEl = target?.closest('td');
+		const rowEl = cellEl?.parentElement;
+
+		if (
+			!cellEl ||
+			!(rowEl instanceof HTMLTableRowElement) ||
+			rowEl.parentElement !== tbodyRef.current ||
+			cellEl.cellIndex === 0 ||
+			cellEl.cellIndex > columnsCount
+		) {
+			handleClearHighlight();
+			return;
+		}
+
+		handleHighlightCell(rowEl.sectionRowIndex, cellEl.cellIndex - 1);
 	};
 
 	return (
@@ -32,6 +49,7 @@ const Table = () => {
 
 					<tbody
 						ref={tbodyRef}
+						data-instant-highlight={isInstantHighlight || undefined}
 						onPointerOver={handlePointerOver}
 						onPointerLeave={handleClearHighlight}>
 						{matrix.map((row, i) => (

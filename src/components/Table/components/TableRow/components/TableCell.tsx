@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import { DEFAULT_CONFIG } from '@/constants.ts';
-import { useHighlightBucketsDispatch } from '@/context/HighlightContext/hooks.ts';
 import { useMatrixDispatch } from '@/context/MatrixContext/hooks.ts';
 import type { Cell, UpdateCellValueType } from '@/types.ts';
 import Button from '@/ui/Button/Button.tsx';
@@ -20,19 +19,16 @@ const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 	const [isHovered, setIsHovered] = useState(false);
 
 	const { updateCellValue } = useMatrixDispatch();
-	const { moveCellInBuckets } = useHighlightBucketsDispatch();
 
 	const { amount } = cell;
 	const heatPct = Math.round((amount / rowMax) * 100);
 
 	const handleChangeCellValue = (type: UpdateCellValueType) => {
 		updateCellValue(type, cell);
-		moveCellInBuckets(type, cell);
 	};
 
 	return (
 		<td
-			data-cell-id={cell.id}
 			onPointerEnter={() => setIsHovered(true)}
 			onPointerLeave={() => setIsHovered(false)}
 			className={styles.cell}
