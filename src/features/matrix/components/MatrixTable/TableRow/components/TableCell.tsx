@@ -1,25 +1,29 @@
+import { useState } from 'react';
+
 import styles from '@/features/matrix/components/MatrixTable/MatrixTable.module.css';
 import { DEFAULT_CONFIG } from '@/features/matrix/constants.ts';
 import { useMatrixDispatch } from '@/features/matrix/context/hooks.ts';
 import type { Cell, UpdateCellValueType } from '@/features/matrix/types.ts';
+import minusIcon from '@/shared/assets/minus.svg';
+import plusIcon from '@/shared/assets/plus.svg';
 import Button from '@/shared/ui/Button/Button.tsx';
 import { cn } from '@/shared/utils/cn.ts';
-import { useState } from 'react';
 
 interface Props {
 	cell: Cell;
-	isActive: boolean;
+	isSumActive: boolean;
 	rowSum: number;
 	rowMax: number;
 }
 
-const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
+const TableCell = ({ cell, isSumActive, rowSum, rowMax }: Props) => {
 	const [isHovered, setIsHovered] = useState(false);
 
 	const dispatch = useMatrixDispatch();
 
 	const { amount } = cell;
-	const heatPct = Math.round((amount / rowMax) * 100);
+	const heatPercent = Math.round((amount / rowMax) * 100);
+	const percent = ((amount / rowSum) * 100).toFixed(1);
 
 	const handleChangeCellValue = (type: UpdateCellValueType) => {
 		dispatch({ type: 'updateCellValue', payload: { updateType: type, cell } });
@@ -31,8 +35,8 @@ const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 			onPointerLeave={() => setIsHovered(false)}
 			className={styles.cell}
 			style={{
-				backgroundImage: isActive
-					? `linear-gradient(to top, rgba(120, 120, 120,0.3) ${heatPct}%, transparent ${heatPct}%)`
+				backgroundImage: isSumActive
+					? `linear-gradient(to top, rgba(120, 120, 120,0.3) ${heatPercent}%, transparent ${heatPercent}%)`
 					: undefined,
 			}}>
 			<div className={styles.cell__wrapper}>
@@ -45,11 +49,11 @@ const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 						onClick={() => handleChangeCellValue('decrement')}
 						aria-label='Decrement value by 1'
 						title='Decrement value by 1'>
-						–
+						<img src={minusIcon} alt='Minus' aria-hidden='true' />
 					</Button>
 				)}
 
-				{isActive ? `${((amount / rowSum) * 100).toFixed(1)}%` : amount}
+				{isSumActive ? `${percent}%` : amount}
 
 				{isHovered && (
 					<Button
@@ -60,7 +64,7 @@ const TableCell = ({ cell, isActive, rowSum, rowMax }: Props) => {
 						onClick={() => handleChangeCellValue('increment')}
 						aria-label='Increment value by 1'
 						title='Increment value by 1'>
-						+
+						<img src={plusIcon} alt='Plus' aria-hidden='true' />
 					</Button>
 				)}
 			</div>

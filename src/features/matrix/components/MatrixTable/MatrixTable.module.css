@@ -1,11 +1,35 @@
+:root {
+	--table-cell-padding: 1rem 1.25rem;
+	--table-cell-min-w: 120px;
+
+	--table-cell-accent-bg: #303238;
+
+	--table-highlight-color: #a5aaff;
+	--table-highlight-bg: rgba(100, 108, 255, 0.18);
+	--table-highlight-bg-hover: rgba(100, 108, 255, 0.28);
+
+	--table-sum-bg: rgba(255, 255, 255, 0.03);
+	--table-sum-bg-hover: rgba(100, 108, 255, 0.12);
+
+	--table-transition: 0.15s ease;
+
+	@media (min-width: 768px) {
+		--table-cell-padding: 0.75rem 1rem;
+	}
+}
+
 .container {
-	--space: 0.75rem;
+	--space: 1rem;
 
 	padding-top: var(--space);
 
 	display: flex;
 	flex-direction: column;
 	gap: var(--space);
+
+	@media screen and (min-width: 768px) {
+		--space: 0.75rem;
+	}
 }
 
 .wrapper {
@@ -101,7 +125,7 @@
 /* cell */
 
 .cell {
-	min-width: 120px;
+	min-width: var(--table-cell-min-w);
 	padding: var(--table-cell-padding);
 
 	border-bottom: 1px solid var(--border-color);
@@ -157,20 +181,46 @@
 /* sum */
 
 .sum {
-	min-width: 120px;
-	padding: var(--table-cell-padding);
+	min-width: var(--table-cell-min-w);
+	/*padding: var(--table-cell-padding);*/
 	border-bottom: 1px solid var(--border-color);
 
 	background-color: var(--table-sum-bg);
 
 	font-weight: 600;
 
+	touch-action: manipulation;
+
 	transition:
 		background-color var(--table-transition),
 		color var(--table-transition);
 }
 
-.sum:hover {
+.sum__trigger {
+	width: 100%;
+	height: 55px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	touch-action: manipulation;
+
+	&:focus-visible {
+		outline: 2px solid var(--primary-color);
+		outline-offset: -2px;
+	}
+
+	@media screen and (min-width: 768px) {
+		height: 47px;
+	}
+}
+
+.sum__trigger:not([data-is-active='false'])[aria-pressed='false']:hover,
+.sum__trigger:not([data-is-active='false'])[aria-pressed='true'] {
 	background-color: var(--table-sum-bg-hover);
 	color: var(--text-color);
 }

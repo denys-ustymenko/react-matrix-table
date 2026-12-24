@@ -4,7 +4,7 @@ import styles from '@/features/matrix/components/MatrixTable/MatrixTable.module.
 import PercentileRow from '@/features/matrix/components/MatrixTable/PercentileRow.tsx';
 import TableActions from '@/features/matrix/components/MatrixTable/TableActions.tsx';
 import TableHead from '@/features/matrix/components/MatrixTable/TableHead.tsx';
-import TableRow from '@/features/matrix/components/MatrixTable/TableRow.tsx';
+import TableRow from '@/features/matrix/components/MatrixTable/TableRow/TableRow.tsx';
 import { DEFAULT_CONFIG } from '@/features/matrix/constants.ts';
 import { useMatrix } from '@/features/matrix/context/hooks.ts';
 import { useCellHighlight } from '@/features/matrix/hooks/useCellHighlight.ts';
@@ -59,7 +59,7 @@ const MatrixTable = () => {
 							<TableRow
 								key={row.id}
 								row={row}
-								index={i}
+								rowNumber={i + 1}
 								isLastRow={matrix.length === 1}
 							/>
 						))}
