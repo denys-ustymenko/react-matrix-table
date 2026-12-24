@@ -24,6 +24,7 @@ const InitializationForm = () => {
 	return (
 		<form noValidate onSubmit={handleSubmit(onSubmit)} className={styles.form}>
 			<Input
+				autoFocus
 				required
 				type='number'
 				label='Rows (R)'

@@ -1,3 +1,10 @@
+import {
+	type FieldPath,
+	type SubmitHandler,
+	useForm,
+	useWatch,
+} from 'react-hook-form';
+
 import { DEFAULT_FORM_VALUES } from '@/features/matrix/constants.ts';
 import {
 	useMatrixDispatch,
@@ -5,12 +12,6 @@ import {
 } from '@/features/matrix/context/hooks.ts';
 import type { FormValues } from '@/features/matrix/types.ts';
 import { getNearestCellsPlaceholder } from '@/features/matrix/utils/getNearestCellsPlaceholder.ts';
-import {
-	type FieldPath,
-	type SubmitHandler,
-	useForm,
-	useWatch,
-} from 'react-hook-form';
 
 export const useInitializationForm = () => {
 	const dispatch = useMatrixDispatch();
@@ -24,6 +25,7 @@ export const useInitializationForm = () => {
 		control,
 		getValues,
 		trigger,
+		setFocus,
 	} = useForm<FormValues>({
 		mode: 'onChange',
 		defaultValues: DEFAULT_FORM_VALUES,
@@ -64,6 +66,9 @@ export const useInitializationForm = () => {
 			keepErrors: false,
 			keepDirty: false,
 			keepTouched: false,
+		});
+		requestAnimationFrame(() => {
+			setFocus('rows');
 		});
 	};
 
