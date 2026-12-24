@@ -1,7 +1,7 @@
-import type { FormValues } from '@/features/matrix/types.ts';
-
-import { getMaxAllowedValue } from '@/features/matrix/utils/getMaxAllowedValue.ts';
 import type { RegisterOptions } from 'react-hook-form';
+
+import type { FormValues } from '@/features/matrix/types.ts';
+import { getMaxAllowedValue } from '@/features/matrix/utils/getMaxAllowedValue.ts';
 
 export const getNearestCellsOptions = (): RegisterOptions<
 	FormValues,

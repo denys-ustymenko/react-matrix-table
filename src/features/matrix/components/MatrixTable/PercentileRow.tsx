@@ -1,7 +1,8 @@
+import { useMemo } from 'react';
+
 import styles from '@/features/matrix/components/MatrixTable/MatrixTable.module.css';
 import { useMatrix } from '@/features/matrix/context/hooks.ts';
 import { calcPercentile } from '@/features/matrix/utils/calcPercentile.ts';
-import { useMemo } from 'react';
 
 const PercentileRow = () => {
 	const matrix = useMatrix();

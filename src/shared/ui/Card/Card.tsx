@@ -1,7 +1,7 @@
-import styles from '@/shared/ui/Card/Card.module.css';
-
-import { cn } from '@/shared/utils/cn.ts';
 import type { ComponentProps } from 'react';
+
+import styles from '@/shared/ui/Card/Card.module.css';
+import { cn } from '@/shared/utils/cn.ts';
 
 const Card = ({ className, children, ...props }: ComponentProps<'div'>) => {
 	return (

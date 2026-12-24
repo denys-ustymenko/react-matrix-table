@@ -1,7 +1,7 @@
-import styles from '@/shared/ui/Input/Input.module.css';
-
-import { cn } from '@/shared/utils/cn.ts';
 import { type ComponentProps, useId } from 'react';
+
+import styles from '@/shared/ui/Input/Input.module.css';
+import { cn } from '@/shared/utils/cn.ts';
 
 type Props = ComponentProps<'input'> & {
 	label?: string;

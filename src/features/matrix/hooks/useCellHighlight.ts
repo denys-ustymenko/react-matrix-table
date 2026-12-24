@@ -1,10 +1,11 @@
+import { useCallback, useEffect, useRef } from 'react';
+
 import cellStyles from '@/features/matrix/components/MatrixTable/MatrixTable.module.css';
 import {
 	useMatrix,
 	useNearestHighlight,
 } from '@/features/matrix/context/hooks.ts';
 import { findNearestCells } from '@/features/matrix/utils/findNearestCells.ts';
-import { useCallback, useEffect, useRef } from 'react';
 
 interface CellPosition {
 	row: number;

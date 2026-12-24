@@ -1,7 +1,7 @@
-import styles from '@/shared/ui/Button/Button.module.css';
-
-import { cn } from '@/shared/utils/cn.ts';
 import type { ButtonHTMLAttributes } from 'react';
+
+import styles from '@/shared/ui/Button/Button.module.css';
+import { cn } from '@/shared/utils/cn.ts';
 
 type ButtonVariant = 'default' | 'outline' | 'destructive';
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
