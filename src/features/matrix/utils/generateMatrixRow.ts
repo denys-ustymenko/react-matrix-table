@@ -1,9 +1,10 @@
 import type { MatrixRow } from '@/features/matrix/types.ts';
+import { generateUUID } from '@/shared/utils/generateUUID.ts';
 import { getRandomThreeDigitNumber } from '@/shared/utils/getRandomThreeDigitNumber.ts';
 
 export const generateMatrixRow = (columnsCount: number): MatrixRow => {
 	const row: MatrixRow = {
-		id: crypto.randomUUID(),
+		id: generateUUID(),
 		cells: [],
 		maxRowValue: 0,
 	};
@@ -16,7 +17,7 @@ export const generateMatrixRow = (columnsCount: number): MatrixRow => {
 		}
 
 		row.cells.push({
-			id: crypto.randomUUID(),
+			id: generateUUID(),
 			amount,
 			rowId: row.id,
 		});
