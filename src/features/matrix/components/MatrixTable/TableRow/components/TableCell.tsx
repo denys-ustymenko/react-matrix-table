@@ -53,9 +53,9 @@ const TableCell = ({
 
 	const dispatch = useMatrixDispatch();
 
-	const { amount } = cell;
-	const heatPercent = Math.round((amount / rowMax) * 100);
-	const percent = ((amount / rowSum) * 100).toFixed(1);
+	const { value } = cell;
+	const heatPercent = Math.round((value / rowMax) * 100);
+	const percent = ((value / rowSum) * 100).toFixed(1);
 
 	const handleChangeCellValue = (type: UpdateCellValueType) => {
 		dispatch({ type: 'updateCellValue', payload: { updateType: type, cell } });
@@ -77,7 +77,7 @@ const TableCell = ({
 						className={cn(styles.cell__button, styles['cell__button--left'])}
 						isActionIcon
 						variant='outline'
-						disabled={amount <= DEFAULT_CONFIG.minAmount}
+						disabled={value <= DEFAULT_CONFIG.minCellValue}
 						onClick={() => handleChangeCellValue('decrement')}
 						aria-label='Decrement value by 1'
 						title='Decrement value by 1'>
@@ -89,8 +89,8 @@ const TableCell = ({
 					data-pin-toggle
 					className={styles.cell__value}
 					aria-pressed={isPinned}
-					aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}: ${isSumActive ? `${percent}%` : amount}`}>
-					{isSumActive ? `${percent}%` : amount}
+					aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}: ${isSumActive ? `${percent}%` : value}`}>
+					{isSumActive ? `${percent}%` : value}
 				</button>
 
 				{isActive && (
@@ -98,7 +98,7 @@ const TableCell = ({
 						className={cn(styles.cell__button, styles['cell__button--right'])}
 						isActionIcon
 						variant='outline'
-						disabled={amount >= DEFAULT_CONFIG.maxAmount}
+						disabled={value >= DEFAULT_CONFIG.maxCellValue}
 						onClick={() => handleChangeCellValue('increment')}
 						aria-label='Increment value by 1'
 						title='Increment value by 1'>

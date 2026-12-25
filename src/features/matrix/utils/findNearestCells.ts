@@ -12,7 +12,7 @@ export const findNearestCells = (
 ): number[] => {
 	const rows = matrix.length;
 	const cols = matrix[0].cells.length;
-	const targetAmount = matrix[targetRow].cells[targetCol].amount;
+	const targetValue = matrix[targetRow].cells[targetCol].value;
 
 	// === 1 ===
 
@@ -23,7 +23,7 @@ export const findNearestCells = (
 		const { cells } = matrix[r];
 		for (let c = 0; c < cols; c++) {
 			if (r === targetRow && c === targetCol) continue;
-			diffCounts[Math.abs(cells[c].amount - targetAmount)]++;
+			diffCounts[Math.abs(cells[c].value - targetValue)]++;
 		}
 	}
 
@@ -58,7 +58,7 @@ export const findNearestCells = (
 		for (let c = 0; c < cols; c++) {
 			if (r === targetRow && c === targetCol) continue;
 
-			const diff = Math.abs(cells[c].amount - targetAmount);
+			const diff = Math.abs(cells[c].value - targetValue);
 
 			if (boundaryDiff === -1 || diff < boundaryDiff) {
 				result.push(r * cols + c);

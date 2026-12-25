@@ -4,11 +4,12 @@ export const DEFAULT_CONFIG = {
 	minTotalCells: 2,
 	maxDimension: 100,
 
-	minAmount: 100,
-	maxAmount: 999,
+	minCellValue: 100,
+	maxCellValue: 999,
 } as const;
 
-export const MAX_DIFF = DEFAULT_CONFIG.maxAmount - DEFAULT_CONFIG.minAmount;
+export const MAX_DIFF =
+	DEFAULT_CONFIG.maxCellValue - DEFAULT_CONFIG.minCellValue;
 
 export const DEFAULT_FORM_VALUES: FormValues = {
 	rows: null,

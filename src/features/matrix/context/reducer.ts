@@ -62,24 +62,24 @@ export const matrixReducer = (
 			if (cellIndex === -1) return state;
 			const targetCell = targetRow.cells[cellIndex];
 
-			const nextAmount = targetCell.amount + delta;
+			const nextValue = targetCell.value + delta;
 
 			if (
-				nextAmount > DEFAULT_CONFIG.maxAmount ||
-				nextAmount < DEFAULT_CONFIG.minAmount
+				nextValue > DEFAULT_CONFIG.maxCellValue ||
+				nextValue < DEFAULT_CONFIG.minCellValue
 			) {
 				return state;
 			}
 
 			const cells = targetRow.cells.map((c, i) =>
-				i === cellIndex ? { ...c, amount: nextAmount } : c
+				i === cellIndex ? { ...c, value: nextValue } : c
 			);
 
 			let maxRowValue = targetRow.maxRowValue;
 			if (updateType === 'increment') {
-				maxRowValue = Math.max(maxRowValue, nextAmount);
-			} else if (targetCell.amount === targetRow.maxRowValue) {
-				maxRowValue = cells.reduce((max, c) => Math.max(max, c.amount), 0);
+				maxRowValue = Math.max(maxRowValue, nextValue);
+			} else if (targetCell.value === targetRow.maxRowValue) {
+				maxRowValue = cells.reduce((max, c) => Math.max(max, c.value), 0);
 			}
 
 			return state.map((row, i) =>

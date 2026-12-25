@@ -19,7 +19,7 @@ const TableRow = ({ row, rowIndex, isLastRow, ...rest }: TableRowProps) => {
 		shouldKeepPinned: keepSumPin,
 	});
 
-	const rowSum = row.cells.reduce((sum, cell) => sum + cell.amount, 0);
+	const rowSum = row.cells.reduce((sum, cell) => sum + cell.value, 0);
 
 	return (
 		<tr>

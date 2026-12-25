@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from 'react';
 
 export interface Cell {
 	id: string;
-	amount: number;
+	value: number;
 	rowId: string;
 }
 

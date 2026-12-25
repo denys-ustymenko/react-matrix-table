@@ -10,15 +10,15 @@ export const generateMatrixRow = (columnsCount: number): MatrixRow => {
 	};
 
 	for (let c = 0; c < columnsCount; c++) {
-		const amount = getRandomThreeDigitNumber();
+		const value = getRandomThreeDigitNumber();
 
-		if (amount > row.maxRowValue) {
-			row.maxRowValue = amount;
+		if (value > row.maxRowValue) {
+			row.maxRowValue = value;
 		}
 
 		row.cells.push({
 			id: generateUUID(),
-			amount,
+			value,
 			rowId: row.id,
 		});
 	}
