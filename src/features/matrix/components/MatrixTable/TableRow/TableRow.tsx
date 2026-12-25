@@ -19,8 +19,6 @@ const TableRow = ({ row, rowIndex, isLastRow, ...rest }: TableRowProps) => {
 		shouldKeepPinned: keepSumPin,
 	});
 
-	const rowSum = row.cells.reduce((sum, cell) => sum + cell.value, 0);
-
 	return (
 		<tr>
 			<RowLabel rowId={row.id} rowNumber={rowIndex + 1} isLastRow={isLastRow} />
@@ -30,7 +28,7 @@ const TableRow = ({ row, rowIndex, isLastRow, ...rest }: TableRowProps) => {
 					key={cell.id}
 					cell={cell}
 					isSumActive={hoverOrTap.isActive}
-					rowSum={rowSum}
+					rowSum={row.rowSum}
 					rowMax={row.maxRowValue}
 					colIndex={i}
 					rowIndex={rowIndex}
@@ -38,7 +36,7 @@ const TableRow = ({ row, rowIndex, isLastRow, ...rest }: TableRowProps) => {
 				/>
 			))}
 
-			<RowSum rowSum={rowSum} {...hoverOrTap} />
+			<RowSum rowSum={row.rowSum} {...hoverOrTap} />
 		</tr>
 	);
 };

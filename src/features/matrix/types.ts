@@ -10,6 +10,7 @@ export interface MatrixRow {
 	id: string;
 	cells: Cell[];
 	maxRowValue: number;
+	rowSum: number;
 }
 
 export type Matrix = MatrixRow[];

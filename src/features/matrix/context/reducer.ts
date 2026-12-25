@@ -83,7 +83,14 @@ export const matrixReducer = (
 			}
 
 			return state.map((row, i) =>
-				i === rowIndex ? { ...row, cells, maxRowValue } : row
+				i === rowIndex
+					? {
+							...row,
+							cells,
+							maxRowValue,
+							rowSum: row.rowSum + delta,
+						}
+					: row
 			);
 		}
 
