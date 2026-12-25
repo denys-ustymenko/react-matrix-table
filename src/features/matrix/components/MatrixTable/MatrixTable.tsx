@@ -1,5 +1,3 @@
-import type { PointerEvent } from 'react';
-
 import styles from '@/features/matrix/components/MatrixTable/MatrixTable.module.css';
 import PercentileRow from '@/features/matrix/components/MatrixTable/PercentileRow.tsx';
 import TableActions from '@/features/matrix/components/MatrixTable/TableActions.tsx';
@@ -11,36 +9,13 @@ import { useCellHighlight } from '@/features/matrix/hooks/useCellHighlight.ts';
 
 const MatrixTable = () => {
 	const matrix = useMatrix();
-	const {
-		tbodyRef,
-		isInstantHighlight,
-		handleHighlightCell,
-		handleClearHighlight,
-	} = useCellHighlight();
+	const { tbodyRef, handleHighlightCell, handleReleaseCell } =
+		useCellHighlight();
 
 	if (!matrix) return null;
 
 	const columnsCount = matrix[0].cells.length;
 	const isMaxRowsCount = matrix.length >= DEFAULT_CONFIG.maxDimension;
-
-	const handlePointerOver = (e: PointerEvent<HTMLTableSectionElement>) => {
-		const target = e.target instanceof Element ? e.target : null;
-		const cellEl = target?.closest('td');
-		const rowEl = cellEl?.parentElement;
-
-		if (
-			!cellEl ||
-			!(rowEl instanceof HTMLTableRowElement) ||
-			rowEl.parentElement !== tbodyRef.current ||
-			cellEl.cellIndex === 0 ||
-			cellEl.cellIndex > columnsCount
-		) {
-			handleClearHighlight();
-			return;
-		}
-
-		handleHighlightCell(rowEl.sectionRowIndex, cellEl.cellIndex - 1);
-	};
 
 	return (
 		<div className={styles.container}>
@@ -50,17 +25,15 @@ const MatrixTable = () => {
 				<table className={styles.table}>
 					<TableHead columnsCount={columnsCount} />
 
-					<tbody
-						ref={tbodyRef}
-						data-instant-highlight={isInstantHighlight || undefined}
-						onPointerOver={handlePointerOver}
-						onPointerLeave={handleClearHighlight}>
+					<tbody ref={tbodyRef}>
 						{matrix.map((row, i) => (
 							<TableRow
 								key={row.id}
 								row={row}
-								rowNumber={i + 1}
+								rowIndex={i}
 								isLastRow={matrix.length === 1}
+								onHighlightCell={handleHighlightCell}
+								onReleaseCell={handleReleaseCell}
 							/>
 						))}
 					</tbody>

@@ -7,7 +7,8 @@ import {
 import trashIcon from '@/shared/assets/trash.svg';
 import Button from '@/shared/ui/Button/Button.tsx';
 
-type Props = Pick<TableRowProps, 'rowNumber' | 'isLastRow'> & {
+type Props = Pick<TableRowProps, 'isLastRow'> & {
+	rowNumber: number;
 	rowId: string;
 };
 

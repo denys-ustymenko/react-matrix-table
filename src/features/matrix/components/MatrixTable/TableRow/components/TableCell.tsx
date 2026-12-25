@@ -1,23 +1,55 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 
 import styles from '@/features/matrix/components/MatrixTable/MatrixTable.module.css';
+import type { TableRowProps } from '@/features/matrix/components/MatrixTable/TableRow/TableRow.tsx';
 import { DEFAULT_CONFIG } from '@/features/matrix/constants.ts';
 import { useMatrixDispatch } from '@/features/matrix/context/hooks.ts';
+import { useHoverOrTap } from '@/features/matrix/hooks/useHoverOrTap.ts';
 import type { Cell, UpdateCellValueType } from '@/features/matrix/types.ts';
+import { keepCellPin } from '@/features/matrix/utils/pinRules.ts';
 import minusIcon from '@/shared/assets/minus.svg';
 import plusIcon from '@/shared/assets/plus.svg';
 import Button from '@/shared/ui/Button/Button.tsx';
 import { cn } from '@/shared/utils/cn.ts';
 
-interface Props {
+type Props = Pick<
+	TableRowProps,
+	'rowIndex' | 'onHighlightCell' | 'onReleaseCell'
+> & {
 	cell: Cell;
 	isSumActive: boolean;
 	rowSum: number;
 	rowMax: number;
-}
+	colIndex: number;
+};
 
-const TableCell = ({ cell, isSumActive, rowSum, rowMax }: Props) => {
-	const [isHovered, setIsHovered] = useState(false);
+const TableCell = ({
+	cell,
+	isSumActive,
+	rowSum,
+	rowMax,
+	rowIndex,
+	colIndex,
+	onHighlightCell,
+	onReleaseCell,
+}: Props) => {
+	const { isActive, isHovered, isPinned, triggerProps } =
+		useHoverOrTap<HTMLTableCellElement>({
+			shouldKeepPinned: keepCellPin,
+			releaseOnHoverSelector: '[data-cell]',
+		});
+
+	useEffect(() => {
+		if (!isHovered) return;
+		onHighlightCell('hover', rowIndex, colIndex);
+		return () => onReleaseCell('hover', rowIndex, colIndex);
+	}, [isHovered, rowIndex, colIndex, onHighlightCell, onReleaseCell]);
+
+	useEffect(() => {
+		if (!isPinned) return;
+		onHighlightCell('pin', rowIndex, colIndex);
+		return () => onReleaseCell('pin', rowIndex, colIndex);
+	}, [isPinned, rowIndex, colIndex, onHighlightCell, onReleaseCell]);
 
 	const dispatch = useMatrixDispatch();
 
@@ -31,8 +63,8 @@ const TableCell = ({ cell, isSumActive, rowSum, rowMax }: Props) => {
 
 	return (
 		<td
-			onPointerEnter={() => setIsHovered(true)}
-			onPointerLeave={() => setIsHovered(false)}
+			{...triggerProps}
+			data-cell
 			className={styles.cell}
 			style={{
 				backgroundImage: isSumActive
@@ -40,7 +72,7 @@ const TableCell = ({ cell, isSumActive, rowSum, rowMax }: Props) => {
 					: undefined,
 			}}>
 			<div className={styles.cell__wrapper}>
-				{isHovered && (
+				{isActive && (
 					<Button
 						className={cn(styles.cell__button, styles['cell__button--left'])}
 						isActionIcon
@@ -55,7 +87,7 @@ const TableCell = ({ cell, isSumActive, rowSum, rowMax }: Props) => {
 
 				{isSumActive ? `${percent}%` : amount}
 
-				{isHovered && (
+				{isActive && (
 					<Button
 						className={cn(styles.cell__button, styles['cell__button--right'])}
 						isActionIcon
