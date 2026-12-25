@@ -1,50 +1,77 @@
 :root {
-	--primary-color: #646cff;
-	--primary-hover: #535bf2;
+  --primary-color: #646cff;
+  --primary-hover: #535bf2;
 
-	--background-color: #242424;
-	--surface-color: #2b2d30;
-	--surface-hover: #393b40;
+  --background-color: #242424;
+  --surface-color: #2b2d30;
+  --surface-hover: #393b40;
 
-	--danger-color: #e05555;
-	--danger-hover: #f06b6b;
+  --danger-color: #e05555;
+  --danger-hover: #f06b6b;
 
-	--border-radius: 8px;
-	--border-color: #3f3f3f;
-	--border-hover: #5c5f66;
+  --border-radius: 8px;
+  --border-color: #3f3f3f;
+  --border-hover: #5c5f66;
 
-	--text-color: rgba(255, 255, 255, 0.87);
-	--text-muted: #9da0a8;
+  --text-color: rgba(255, 255, 255, 0.87);
+  --text-muted: #9da0a8;
 
-	--transition: 0.2s ease;
+  --transition: 0.2s ease;
 }
 
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 
-	scrollbar-width: thin;
-	scrollbar-color: #555861 transparent;
+  scrollbar-width: thin;
+  scrollbar-color: #555861 transparent;
 }
 
 body {
-	font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-	line-height: 1.5;
-	font-weight: 400;
-	color: var(--text-color);
-	background-color: var(--background-color);
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-color);
+  background-color: var(--background-color);
 }
 
 .app {
-	margin: 0 auto;
-	min-height: 100svh;
-	max-width: 1024px;
-	padding: 2rem 1rem;
-	display: flex;
-	flex-direction: column;
+  margin: 0 auto;
+  min-height: 100svh;
+  max-width: 1024px;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
 
-	@media screen and (min-width: 768px) {
-		padding: 2rem;
-	}
+  @media screen and (min-width: 768px) {
+    padding: 2rem;
+  }
+}
+
+.error-boundary {
+  min-width: min(400px, 100%);
+  width: fit-content;
+
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  @media screen and (min-width: 768px) {
+    padding: 2rem;
+  }
+}
+
+.error-boundary__card {
+  display: flex;
+  max-width: 1024px;
+  align-items: center;
+}
+
+.error-boundary__message {
+  font-size: 1rem;
+  color: var(--text-color);
+
+  pre {
+    color: var(--danger-color);
+  }
 }
