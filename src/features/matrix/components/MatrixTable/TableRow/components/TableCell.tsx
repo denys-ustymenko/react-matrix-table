@@ -85,7 +85,13 @@ const TableCell = ({
 					</Button>
 				)}
 
-				{isSumActive ? `${percent}%` : amount}
+				<button
+					data-pin-toggle
+					className={styles.cell__value}
+					aria-pressed={isPinned}
+					aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}: ${isSumActive ? `${percent}%` : amount}`}>
+					{isSumActive ? `${percent}%` : amount}
+				</button>
 
 				{isActive && (
 					<Button

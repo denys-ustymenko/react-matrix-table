@@ -3,4 +3,5 @@ export const keepSumPin = (target: Element) =>
 
 export const keepCellPin = (target: Element) =>
 	target.closest('table') !== null &&
-	(target.closest('button') !== null || target.closest('[data-cell]') === null);
+	(target.closest('button:not([data-pin-toggle])') !== null ||
+		target.closest('[data-cell]') === null);

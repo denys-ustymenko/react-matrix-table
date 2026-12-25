@@ -41,23 +41,41 @@ export const useHoverOrTap = <T extends HTMLElement>({
 		const isOutside = (target: EventTarget | null): target is Element =>
 			target instanceof Element && !ref.current?.contains(target);
 
-		const handleUp = ({ target }: PointerEvent) => {
+		const handlePointerUp = ({ target }: PointerEvent) => {
 			if (!isOutside(target)) return;
 			if (shouldKeepPinned?.(target)) return;
 			setPinnedBy(null);
 		};
 
-		const handleOver = ({ target, pointerType }: PointerEvent) => {
+		const handlePointerOver = ({ target, pointerType }: PointerEvent) => {
 			if (pointerType !== 'mouse' || !releaseOnHoverSelector) return;
 			if (isOutside(target) && target.closest(releaseOnHoverSelector))
 				setPinnedBy((prev) => (prev === 'mouse' ? prev : null));
 		};
 
-		document.addEventListener('pointerup', handleUp);
-		document.addEventListener('pointerover', handleOver);
+		const handleKeyDown = ({ key }: KeyboardEvent) => {
+			if (key !== 'Escape') return;
+
+			if (ref.current?.contains(document.activeElement)) {
+				ref.current.querySelector<HTMLElement>('[data-pin-toggle]')?.focus();
+			}
+
+			setPinnedBy(null);
+		};
+
+		const handleFocusIn = ({ target }: FocusEvent) => {
+			if (isOutside(target) && !shouldKeepPinned?.(target)) setPinnedBy(null);
+		};
+
+		document.addEventListener('pointerup', handlePointerUp);
+		document.addEventListener('pointerover', handlePointerOver);
+		document.addEventListener('keydown', handleKeyDown);
+		document.addEventListener('focusin', handleFocusIn);
 		return () => {
-			document.removeEventListener('pointerup', handleUp);
-			document.removeEventListener('pointerover', handleOver);
+			document.removeEventListener('pointerup', handlePointerUp);
+			document.removeEventListener('pointerover', handlePointerOver);
+			document.removeEventListener('keydown', handleKeyDown);
+			document.removeEventListener('focusin', handleFocusIn);
 		};
 	}, [isPinned, shouldKeepPinned, releaseOnHoverSelector]);
 
@@ -81,7 +99,13 @@ export const useHoverOrTap = <T extends HTMLElement>({
 			onClick: ({ target, currentTarget }) => {
 				const button =
 					target instanceof Element ? target.closest('button') : null;
-				if (button && !button.isSameNode(currentTarget)) return;
+				if (
+					button &&
+					!button.isSameNode(currentTarget) &&
+					!button.hasAttribute('data-pin-toggle')
+				) {
+					return;
+				}
 
 				const source = pointerType.current === 'mouse' ? 'mouse' : 'other';
 				setPinnedBy((prev) => (prev ? null : source));
